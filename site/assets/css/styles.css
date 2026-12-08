@@ -1100,15 +1100,17 @@ footer .footer-logo-img,
 .admin-top .admin-brand img {
     filter: none;
 }
-/* Tamaño controlado para el logo en login / registro */
+/* Centrar el logo GV12 en el medio sobre el recuadro de Ingresar */
 .auth-wrap .auth-logo {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 18px;
+    width: fit-content;
+    margin: 0 auto 18px auto;
 }
 
 .auth-wrap .auth-logo img {
+    display: block;
     width: auto;
     max-width: 140px;
     max-height: 64px;
