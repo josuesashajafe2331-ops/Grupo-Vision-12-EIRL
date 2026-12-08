@@ -62,6 +62,33 @@
     border-radius: 10px;
   }
 
+  /* Vista previa en vivo al seleccionar imagen */
+  .prop-live-preview-box {
+    margin-top: 10px;
+    padding: 20px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px dashed rgba(197, 160, 89, 0.65);
+  }
+  .prop-live-preview-title {
+    margin: 0 0 14px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #e5c47b;
+  }
+  .prop-live-placeholder {
+    height: 220px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.45);
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    font-size: 0.98rem;
+  }
+
   /* Cuadrícula y tarjetas al tamaño del ejemplo de referencia */
   .prop-cards-grid {
     display: grid;
@@ -179,6 +206,31 @@
     <div class="prop-field">
       <label for="imagen">Imagen:</label>
       <input id="imagen" name="imagen" type="file" accept=".jpg,.jpeg,.png,.webp,.avif" required>
+
+      <div class="prop-live-preview-box">
+        <p class="prop-live-preview-title">Vista previa de cómo quedará:</p>
+        <div class="prop-cards-grid" style="grid-template-columns: minmax(280px, 380px);">
+          <article class="prop-preview-card">
+            <div class="prop-preview-img-wrap">
+              <span class="prop-preview-badge" id="prevEstado">DISPONIBLE</span>
+              <img id="prevImg" src="" alt="Vista previa de la propiedad" style="display: none;">
+              <div id="prevPlaceholder" class="prop-live-placeholder">
+                Selecciona una imagen arriba para ver cómo quedará aquí.
+              </div>
+            </div>
+            <div class="prop-preview-body">
+              <h3 class="prop-preview-title" id="prevNombre">Nombre de la propiedad</h3>
+              <div class="prop-preview-loc">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+                </svg>
+                <span id="prevUbicacion">Ubicación</span>
+              </div>
+              <p class="prop-preview-desc" id="prevDescripcion">Descripción de la propiedad.</p>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
 
     <div class="prop-submit-wrap">
@@ -186,6 +238,70 @@
     </div>
   </form>
 </section>
+
+<script>
+(function () {
+  const inputImg = document.getElementById("imagen");
+  const prevImg = document.getElementById("prevImg");
+  const prevPlaceholder = document.getElementById("prevPlaceholder");
+
+  const inputNombre = document.getElementById("nombre");
+  const inputUbicacion = document.getElementById("ubicacion");
+  const inputEstado = document.getElementById("estado");
+  const inputDescripcion = document.getElementById("descripcion");
+
+  const prevNombre = document.getElementById("prevNombre");
+  const prevUbicacion = document.getElementById("prevUbicacion");
+  const prevEstado = document.getElementById("prevEstado");
+  const prevDescripcion = document.getElementById("prevDescripcion");
+
+  let objectUrlActual = null;
+
+  if (inputImg && prevImg && prevPlaceholder) {
+    inputImg.addEventListener("change", function () {
+      const file = this.files && this.files[0];
+      if (objectUrlActual) {
+        URL.revokeObjectURL(objectUrlActual);
+        objectUrlActual = null;
+      }
+      if (!file) {
+        prevImg.removeAttribute("src");
+        prevImg.style.display = "none";
+        prevPlaceholder.style.display = "flex";
+        return;
+      }
+      objectUrlActual = URL.createObjectURL(file);
+      prevImg.src = objectUrlActual;
+      prevImg.style.display = "block";
+      prevPlaceholder.style.display = "none";
+    });
+  }
+
+  if (inputNombre && prevNombre) {
+    inputNombre.addEventListener("input", function () {
+      prevNombre.textContent = this.value.trim() || "Nombre de la propiedad";
+    });
+  }
+
+  if (inputUbicacion && prevUbicacion) {
+    inputUbicacion.addEventListener("input", function () {
+      prevUbicacion.textContent = this.value.trim() || "Ubicación";
+    });
+  }
+
+  if (inputEstado && prevEstado) {
+    inputEstado.addEventListener("change", function () {
+      prevEstado.textContent = this.value || "DISPONIBLE";
+    });
+  }
+
+  if (inputDescripcion && prevDescripcion) {
+    inputDescripcion.addEventListener("input", function () {
+      prevDescripcion.textContent = this.value.trim() || "Descripción de la propiedad.";
+    });
+  }
+})();
+</script>
 
 <div class="prop-cards-grid">
 {% for p in propiedades %}
