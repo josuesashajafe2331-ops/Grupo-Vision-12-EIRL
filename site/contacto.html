@@ -76,7 +76,6 @@
                 </div>
                 <div class="col-lg-7" data-aos="fade-left">
                     <div class="contact-form-wrapper" id="chatContactoBox">
-                        <!-- VOLVER AL CHAT (si la persona cerró la página o el chat sin querer) -->
                         <div class="gv-chat-resume" id="gvChatResume" hidden>
                             <div><strong>Tienes una conversación abierta con Grupo Vision 12</strong><span>Tus mensajes siguen guardados.</span></div>
                             <button type="button" id="gvChatResumeBtn">Volver al chat</button>
@@ -116,7 +115,6 @@
                                 </div>
                             </div>
                         </form>
-                        <!-- CHAT CON EL STAFF (aparece al enviar el mensaje) -->
                         <section class="gv-chat" id="gvChat" hidden aria-label="Chat con Grupo Vision 12">
                             <header class="gv-chat-head">
                                 <div class="gv-chat-av">GV</div>
@@ -184,7 +182,6 @@
         const msgField = document.getElementById("mensaje");
         const nombreField = document.getElementById("nombre");
 
-        // Si ya tiene un chat abierto visible, coloca el texto en el input del chat; si no, en el formulario inicial
         if (chatBox && !chatBox.hidden && chatTxt) {
             chatTxt.value = msgParam;
             chatTxt.focus();
