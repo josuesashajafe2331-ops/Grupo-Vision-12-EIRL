@@ -93,3 +93,19 @@ footer .footer-logo-img,
 .admin-top .admin-brand img {
     filter: none;
 }
+/* Tamaño controlado para el logo en login / registro */
+.auth-wrap .auth-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.auth-wrap .auth-logo img {
+    width: auto;
+    max-width: 140px;
+    max-height: 64px;
+    height: auto;
+    object-fit: contain;
+    filter: none;
+}
