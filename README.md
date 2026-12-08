@@ -1,1 +1,0 @@
-# Grupo-Visi-n-12-EIRL
