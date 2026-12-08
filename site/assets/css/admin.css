@@ -93,7 +93,25 @@ footer .footer-logo-img,
 .admin-top .admin-brand img {
     filter: none;
 }
-/* Centrar el logo GV12 en el medio sobre el recuadro de Ingresar */
+/* Centrar todo el bloque de login (logo, tarjeta Ingresar y enlace inferior) */
+.auth-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.auth-wrap {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 .auth-wrap .auth-logo {
     display: flex;
     align-items: center;
@@ -110,4 +128,14 @@ footer .footer-logo-img,
     height: auto;
     object-fit: contain;
     filter: none;
+}
+
+.auth-wrap .auth-card {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.auth-wrap .auth-back {
+    margin-top: 14px;
+    text-align: center;
 }
