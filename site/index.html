@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Inmobiliaria Grupo Vision 12 EIRL - Especialistas en locales comerciales, galerías e inversión inmobiliaria en Lima, Perú.">
+    <title>Inmobiliaria Grupo Vision 12 EIRL | Inicio</title>
+    <link rel="icon" type="image/png" href="assets/img/LOGO.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="#inicio">
+                <img src="assets/img/LOGO.png" alt="GV12" class="brand-logo-img">
+                <span class="brand-text">Inmobiliaria Grupo Vision 12</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto" id="navMenuLinks">
+                    <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#equipo">Equipo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item d-none" id="navPanel"><a class="nav-link nav-login" href="/admin"><i class="fas fa-columns me-2"></i>Ingresar al panel</a></li>
+                    <li class="nav-item"><a class="nav-link nav-login" id="navAuth" href="/login"><i class="fas fa-user-lock me-2"></i>Ingresar</a></li>
+                </ul>
+                <a href="assets/pdf/brochure.pdf" target="_blank" class="btn-brochure ms-lg-3 d-none d-lg-inline-block">
+                    <i class="fas fa-file-pdf me-2"></i>Brochure
+                </a>
+                <button type="button" id="toggleMenu" class="toggle-menu ms-2 d-none d-lg-inline-flex" aria-expanded="true" aria-controls="navMenuLinks" aria-label="Ocultar menú" title="Ocultar menú"><i class="fas fa-chevron-up"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION CON CARRUSEL DINÁMICO -->
+    <section id="inicio" class="hero-section position-relative">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+            
+            <!-- Indicadores (Puntos) -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            
+            <div class="carousel-inner">
+                <!-- Slide 1: Corretaje -->
+                <div class="carousel-item active" data-bs-interval="4000">
+                    <img src="assets/img/agentes corredores.jpg" class="d-block w-100 hero-carousel-img" alt="Equipo Inmobiliario">
+                    <!-- Overlay movido DENTRO del slide, justo debajo de la imagen -->
+                    <div class="hero-overlay"></div>
+                    <!-- z-index: 10 garantiza que el texto esté SIEMPRE por encima del overlay -->
+                    <div class="carousel-caption-custom" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; width: 90%; max-width: 900px; text-align: center;">
+                        <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1000">
+                            TU ALIADO ESTRATÉGICO EN <span class="text-gold">CORRETAJE INMOBILIARIO</span>
+                        </h1>
+                        <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                            Conectamos tu patrimonio con las mejores oportunidades de locales comerciales, galerías e inversión en Lima con total seguridad jurídica.
+                        </p>
+                        <div class="hero-buttons d-flex justify-content-center gap-3 flex-wrap" data-aos="fade-up" data-aos-delay="400">
+                            <a href="assets/pdf/brochure.pdf" target="_blank" class="btn-brochure-hero">
+                                <i class="fas fa-file-pdf me-2"></i>VER BROCHURE
+                            </a>
+                            <a href="https://wa.me/51950527402?text=%C2%A1Hola%21%20Vengo%20de%20su%20sitio%20web%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" class="btn-contact-hero">
+                                <i class="fas fa-phone-alt me-2"></i>CONTÁCTANOS
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 2: Locales Comerciales -->
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="assets/img/Local.jpg" class="d-block w-100 hero-carousel-img" alt="Locales Comerciales">
+                    <div class="hero-overlay"></div>
+                    <div class="carousel-caption-custom" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; width: 90%; max-width: 900px; text-align: center;">
+                        <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1000">
+                            EXPERTOS EN <span class="text-gold">LOCALES COMERCIALES</span>
+                        </h1>
+                        <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                            Especialistas en galerías, ferreterías, pollerías y espacios comerciales estratégicos en el corazón de Lima.
+                        </p>
+                        <div class="hero-buttons d-flex justify-content-center gap-3 flex-wrap" data-aos="fade-up" data-aos-delay="400">
+                            <a href="#proyectos" class="btn-brochure-hero">
+                                <i class="fas fa-building me-2"></i>VER PROYECTOS
+                            </a>
+                            <a href="https://wa.me/51950527402?text=%C2%A1Hola%21%20Vengo%20de%20su%20sitio%20web%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" class="btn-contact-hero">
+                                <i class="fas fa-phone-alt me-2"></i>CONTÁCTANOS
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 3: Inversión -->
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="https://images.unsplash.com/photo-1579532537598-459ecdaf39cc?w=1920&q=80" class="d-block w-100 hero-carousel-img" alt="Inversión Inmobiliaria">
+                    <div class="hero-overlay"></div>
+                    <div class="carousel-caption-custom" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; width: 90%; max-width: 900px; text-align: center;">
+                        <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1000">
+                            INVERSIÓN <span class="text-gold">INMOBILIARIA SEGURA</span>
+                        </h1>
+                        <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                            Más de 25 años de experiencia revalorizando tu patrimonio con proyectos de alto crecimiento y respaldo legal.
+                        </p>
+                        <div class="hero-buttons d-flex justify-content-center gap-3 flex-wrap" data-aos="fade-up" data-aos-delay="400">
+                            <a href="#nosotros" class="btn-brochure-hero">
+                                <i class="fas fa-chart-line me-2"></i>CONÓCENOS
+                            </a>
+                            <a href="https://wa.me/51950527402?text=%C2%A1Hola%21%20Vengo%20de%20su%20sitio%20web%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" class="btn-contact-hero">
+                                <i class="fas fa-phone-alt me-2"></i>CONTÁCTANOS
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Controles (Flechas) -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+
+        <!-- Indicador de scroll -->
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSOTROS Y SERVICIOS UNIFICADOS (FONDO CLARO) -->
+    <section id="nosotros" class="about-services-section">
+        <div class="container">
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <span class="section-subtitle">CONOCE NUESTRA EMPRESA</span>
+                <h2 class="section-title">Sobre <span class="text-gold">Nosotros</span> y Nuestros <span class="text-gold">Servicios</span></h2>
+            </div>
+
+            <!-- Pestañas de Navegación -->
+            <ul class="nav nav-pills mb-5 justify-content-center" id="pills-tab" role="tablist" data-aos="fade-up">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active custom-tab-pill-light" id="pills-nosotros-tab" data-bs-toggle="pill" data-bs-target="#pills-nosotros" type="button" role="tab" aria-controls="pills-nosotros" aria-selected="true">Nosotros</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link custom-tab-pill-light" id="pills-servicios-tab" data-bs-toggle="pill" data-bs-target="#pills-servicios" type="button" role="tab" aria-controls="pills-servicios" aria-selected="false">Servicios</button>
+                </li>
+            </ul>
+
+            <!-- Contenido de las Pestañas (Con clase stable para evitar saltos) -->
+            <div class="tab-content tab-content-stable" id="pills-tabContent">
+                <!-- Pestaña Nosotros -->
+                <div class="tab-pane fade show active" id="pills-nosotros" role="tabpanel" aria-labelledby="pills-nosotros-tab">
+                    <div class="row g-5">
+                        <div class="col-lg-12" data-aos="fade-up">
+                            <div class="mb-4">
+                                <h4 class="text-gold mb-3" style="font-family: var(--font-heading); font-size: 1.5rem;">Nuestra Presentación</h4>
+                                <p class="section-description mb-0" style="font-size: 1.1rem; line-height: 1.8;">
+                                    <strong>Inmobiliaria Grupo Vision 12 EIRL</strong> se fundó en la ciudad de Lima el 23 de Septiembre del 2020. Ubicados en Jr. Ilo Nº 323, Cercado de Lima, nos constituimos con la firme decisión de transformar el mercado y ofrecer soluciones integrales.
+                                </p>
+                            </div>
+                            <div class="mb-4">
+                                <h4 class="text-gold mb-3" style="font-family: var(--font-heading); font-size: 1.5rem;">Quiénes Somos</h4>
+                                <p class="section-description mb-0" style="font-size: 1.1rem; line-height: 1.8;">
+                                    Somos un equipo de profesionales especializados en la compra y venta del sector inmobiliario. Contamos con 25 años de experiencia en el mercado de asesoramiento, compra y venta de bienes inmuebles a nivel nacional e internacional, relacionado a locales comerciales, tiendas, galerías y campos feriales.
+                                </p>
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-start gap-3">
+                                        <div class="text-gold fs-2"><i class="fas fa-shield-alt"></i></div>
+                                        <div>
+                                            <h5 class="mb-1">Seguridad Legal</h5>
+                                            <p class="mb-0 text-muted">Respaldo jurídico en cada transacción</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-start gap-3">
+                                        <div class="text-gold fs-2"><i class="fas fa-chart-line"></i></div>
+                                        <div>
+                                            <h5 class="mb-1">Revalorización</h5>
+                                            <p class="mb-0 text-muted">Proyectos en zonas de alto crecimiento</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pestaña Servicios -->
+                <div class="tab-pane fade" id="pills-servicios" role="tabpanel" aria-labelledby="pills-servicios-tab">
+                    <div class="row g-4">
+                        <!-- Servicio 1 -->
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                            <div class="service-card p-4 rounded-3" role="button" data-bs-toggle="modal" data-bs-target="#modalServicio1" style="cursor: pointer;">
+                                <div class="service-icon mb-3"><i class="fas fa-building"></i></div>
+                                <h4 class="mb-3">Compra y Venta</h4>
+                                <ul class="service-list text-muted mb-3" style="list-style: none; padding-left: 0;">
+                                    <li class="mb-2"><i class="fas fa-check text-gold me-2"></i>Asesoría personalizada</li>
+                                    <li class="mb-2"><i class="fas fa-check text-gold me-2"></i>Negociación profesional</li>
+                                </ul>
+                                <small class="text-gold d-block"><i class="fas fa-info-circle"></i> Click para ver más</small>
+                            </div>
+                        </div>
+                        <!-- Servicio 2 -->
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                            <div class="service-card p-4 rounded-3" role="button" data-bs-toggle="modal" data-bs-target="#modalServicio2" style="cursor: pointer;">
+                                <div class="service-icon mb-3"><i class="fas fa-key"></i></div>
+                                <h4 class="mb-3">Alquiler de Propiedades</h4>
+                                <ul class="service-list text-muted mb-3" style="list-style: none; padding-left: 0;">
+                                    <li class="mb-2"><i class="fas fa-check text-gold me-2"></i>Gestión de arrendamientos</li>
+                                    <li class="mb-2"><i class="fas fa-check text-gold me-2"></i>Selección de inquilinos</li>
+                                </ul>
+                                <small class="text-gold d-block"><i class="fas fa-info-circle"></i> Click para ver más</small>
+                            </div>
+                        </div>
+                        <!-- Servicio 3 -->
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                            <div class="service-card p-4 rounded-3" role="button" data-bs-toggle="modal" data-bs-target="#modalServicio3" style="cursor: pointer;">
+                                <div class="service-icon mb-3"><i class="fas fa-calculator"></i></div>
+                                <h4 class="mb-3">Tasación y Avalúo</h4>
+                                <ul class="service-list text-muted mb-3" style="list-style: none; padding-left: 0;">
+                                    <li class="mb-2"><i class="fas fa-check text-gold me-2"></i>Valorización de mercado</li>
+                                    <li class="mb-2"><i class="fas fa-check text-gold me-2"></i>Informes técnicos</li>
+                                </ul>
+                                <small class="text-gold d-block"><i class="fas fa-info-circle"></i> Click para ver más</small>
+                            </div>
+                        </div>
+                        <!-- Servicio 4 -->
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                            <div class="service-card p-4 rounded-3" role="button" data-bs-toggle="modal" data-bs-target="#modalServicio4" style="cursor: pointer;">
+                                <div class="service-icon mb-3"><i class="fas fa-clipboard-list"></i></div>
+                                <h4 class="mb-3">Gestión de Propiedades</h4>
+                                <ul class="service-list text-muted mb-3" style="list-style: none; padding-left: 0;">
+                                    <li class="mb-2"><i class="fas fa-check text-gold me-2"></i>Administración de inmuebles</li>
+                                    <li class="mb-2"><i class="fas fa-check text-gold me-2"></i>Mantenimiento y cobro</li>
+                                </ul>
+                                <small class="text-gold d-block"><i class="fas fa-info-circle"></i> Click para ver más</small>
+                            </div>
+                        </div>
+                        <!-- Servicio 5 -->
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                            <div class="service-card p-4 rounded-3" role="button" data-bs-toggle="modal" data-bs-target="#modalServicio5" style="cursor: pointer;">
+                                <div class="service-icon mb-3"><i class="fas fa-chart-pie"></i></div>
+                                <h4 class="mb-3">Inversión Inmobiliaria</h4>
+                                <ul class="service-list text-muted mb-3" style="list-style: none; padding-left: 0;">
+                                    <li class="mb-2"><i class="fas fa-check text-gold me-2"></i>Asesoría en rentabilidad</li>
+                                    <li class="mb-2"><i class="fas fa-check text-gold me-2"></i>Análisis de mercado</li>
+                                </ul>
+                                <small class="text-gold d-block"><i class="fas fa-info-circle"></i> Click para ver más</small>
+                            </div>
+                        </div>
+                        <!-- Servicio 6 -->
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                            <div class="service-card p-4 rounded-3" role="button" data-bs-toggle="modal" data-bs-target="#modalServicio6" style="cursor: pointer;">
+                                <div class="service-icon mb-3"><i class="fas fa-user-tie"></i></div>
+                                <h4 class="mb-3">Consultoría Inmobiliaria</h4>
+                                <ul class="service-list text-muted mb-3" style="list-style: none; padding-left: 0;">
+                                    <li class="mb-2"><i class="fas fa-check text-gold me-2"></i>Estudios de mercado</li>
+                                    <li class="mb-2"><i class="fas fa-check text-gold me-2"></i>Estrategias comerciales</li>
+                                </ul>
+                                <small class="text-gold d-block"><i class="fas fa-info-circle"></i> Click para ver más</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- IMAGEN DEL EQUIPO DEBAJO DE LOS SERVICIOS -->
+                    <div class="row mt-5 justify-content-center" data-aos="fade-up">
+                        <div class="col-lg-10 text-center">
+                            <img src="assets/img/equipo de inmobiliaria.jpg" alt="Nuestro Equipo de Corredores" class="img-fluid rounded-3 shadow-lg" style="max-height: 450px; object-fit: cover; width: 100%;" onerror="this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80'">
+                            <p class="mt-3 text-muted fst-italic">Un equipo de expertos comprometido con hacer crecer tu patrimonio.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO REDES SOCIALES -->
+    <section class="video-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="section-subtitle">CONOCE NUESTRO TRABAJO</span>
+                <h2 class="section-title">Síguenos en <span class="text-gold">Redes Sociales</span></h2>
+            </div>
+            <div class="video-container" data-aos="fade-up">
+                <video controls controlslist="nodownload" poster="assets/img/inmobiliaria grupo vision 12.jpg">
+                    <source src="assets/video/GRUPO VISION 12 EIRL.mp4" type="video/mp4">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+            </div>
+            <div class="social-media-links text-center mt-4" data-aos="fade-up">
+                <a href="https://www.facebook.com/grupovision12pe/" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/grupovision12_pe/" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="https://twitter.com/grupovision12" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROYECTOS (5 PROYECTOS INCLUYENDO COCHERAS) -->
+    <section id="proyectos" class="projects-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="section-subtitle">NUESTROS EMPRENDIMIENTOS</span>
+                <h2 class="section-title">Proyectos <span class="text-gold">Destacados</span></h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <!-- Proyecto 1: Galerías -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/Galeria comercial.jpg" alt="Galerías Comerciales" onerror="this.src='https://images.unsplash.com/photo-1577495508048-b635879837f1?w=600&q=80'">
+                            <div class="project-status">Disponible</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Galerías Comerciales</h3>
+                            <div class="project-location"><i class="fas fa-map-marker-alt"></i> Cercado de Lima</div>
+                            <p>Espacios modernos con alto flujo peatonal para tu negocio.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Proyecto 2: Ferreterías -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/ferreteria.webp" alt="Ferreterías" onerror="this.src='https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?w=600&q=80'">
+                            <div class="project-status">Disponible</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Ferreterías</h3>
+                            <div class="project-location"><i class="fas fa-map-marker-alt"></i> Cercado de Lima</div>
+                            <p>Locales amplios y estratégicos para el rubro ferretero.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Proyecto 3: Pollerías -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/Polleria.jpeg" alt="Pollerías" onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80'">
+                            <div class="project-status">Disponible</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Pollerías</h3>
+                            <div class="project-location"><i class="fas fa-map-marker-alt"></i> Cercado de Lima</div>
+                            <p>Infraestructura adaptada para el rubro gastronómico y de pollos.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Proyecto 4: Alquileres Comerciales -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/Local comercial.avif" alt="Alquileres Comerciales" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80'">
+                            <div class="project-status">Disponible</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Alquileres Comerciales</h3>
+                            <div class="project-location"><i class="fas fa-map-marker-alt"></i> Cercado de Lima</div>
+                            <p>Locales de primer nivel listos para operar con diseño moderno.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Proyecto 5: Cocheras -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/cocheras.jpg" alt="Cocheras" onerror="this.src='https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=600&q=80'">
+                            <div class="project-status">Disponible</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Cocheras</h3>
+                            <div class="project-location"><i class="fas fa-map-marker-alt"></i> Cercado de Lima</div>
+                            <p>Espacios de estacionamiento seguros, amplios y de fácil acceso para tu vehículo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: EQUIPO UNIFICADO (9 PERSONAS) -->
+    <section id="equipo" class="team-section py-5">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="section-subtitle">CONOCE A LOS EXPERTOS</span>
+                <h2 class="section-title">Nuestro <span class="text-gold">Equipo</span></h2>
+            </div>
+            
+            <!-- Equipo Directivo -->
+            <div class="mb-5">
+                <h3 class="text-center mb-4" style="font-family: var(--font-heading); color: var(--color-primary);">Equipo Directivo</h3>
+                <div class="row g-4 justify-content-center">
+                    <!-- Miembro 1 -->
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="team-card text-center p-4 bg-white rounded shadow-sm h-100">
+                            <div class="team-image-wrapper mb-3">
+                                <img src="assets/img/Mario.jpg" alt="Miembro del Equipo" class="img-fluid rounded-circle" style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80'">
+                            </div>
+                            <h5 class="fw-bold">Mario Vitaliano Saraya Lopez</h5>
+                            <p class="text-gold fw-semibold mb-2">Gerente General / Fundador</p>
+                            <p class="small text-muted">Líder visionario con amplia experiencia en el desarrollo y gestión de proyectos inmobiliarios en Lima.</p>
+                        </div>
+                    </div>
+                    <!-- Miembro 2 -->
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="team-card text-center p-4 bg-white rounded shadow-sm h-100">
+                            <div class="team-image-wrapper mb-3">
+                                <img src="assets/img/Claudia.jpg" alt="Miembro del Equipo" class="img-fluid rounded-circle" style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80'">
+                            </div>
+                            <h5 class="fw-bold">Claudia Reyes Sayas</h5>
+                            <p class="text-gold fw-semibold mb-2">Directora de Operaciones</p>
+                            <p class="small text-muted">Encargada de supervisar que cada proyecto se ejecute con los más altos estándares de calidad.</p>
+                        </div>
+                    </div>
+                    <!-- Miembro 3 -->
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="team-card text-center p-4 bg-white rounded shadow-sm h-100">
+                            <div class="team-image-wrapper mb-3">
+                                <img src="assets/img/Audrey.jpg" alt="Miembro del Equipo" class="img-fluid rounded-circle" style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80'">
+                            </div>
+                            <h5 class="fw-bold">Audrey Valdez Espinoza</h5>
+                            <p class="text-gold fw-semibold mb-2">Jefe de Asesoría Legal</p>
+                            <p class="small text-muted">Especialista en garantizar la seguridad jurídica y el saneamiento de cada transacción inmobiliaria.</p>
+                        </div>
+                    </div>
+                    <!-- Miembro 4 -->
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                        <div class="team-card text-center p-4 bg-white rounded shadow-sm h-100">
+                            <div class="team-image-wrapper mb-3">
+                                <img src="assets/img/Bianca.jpg" alt="Miembro del Equipo" class="img-fluid rounded-circle" style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80'">
+                            </div>
+                            <h5 class="fw-bold">Bianca Ybarcena Izaguirre</h5>
+                            <p class="text-gold fw-semibold mb-2">Gerente de Ventas</p>
+                            <p class="small text-muted">Dedicado a encontrar la mejor oportunidad de inversión que se adapte a las necesidades de cada cliente.</p>
+                        </div>
+                    </div>
+                    <!-- Miembro 5 -->
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                        <div class="team-card text-center p-4 bg-white rounded shadow-sm h-100">
+                            <div class="team-image-wrapper mb-3">
+                                <img src="assets/img/Tatiana.jpg" alt="Miembro del Equipo" class="img-fluid rounded-circle" style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80'">
+                            </div>
+                            <h5 class="fw-bold">Tatiana Jimenéz Calvi</h5>
+                            <p class="text-gold fw-semibold mb-2">Coordinadora Administrativa</p>
+                            <p class="small text-muted">Asegura que todos los procesos internos y la atención al cliente fluyan de manera eficiente y transparente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equipo Técnico -->
+            <div class="mt-5">
+                <h3 class="text-center mb-4" style="font-family: var(--font-heading); color: var(--color-primary);">Equipo Técnico</h3>
+                <div class="row g-4 justify-content-center">
+                    <!-- Ingeniero 1 -->
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="engineer-card text-center p-4 bg-white rounded shadow-sm h-100">
+                            <div class="engineer-image-wrapper mb-3">
+                                <img src="assets/img/ingeniero1.jpg" alt="Ingeniero 1" class="img-fluid rounded-circle" style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80'">
+                            </div>
+                            <h5 class="fw-bold">Ing. Nombre Apellido</h5>
+                            <p class="text-gold fw-semibold mb-2">Ingeniería Civil</p>
+                            <p class="small text-muted">Especialista en supervisión de obras y estructuración de proyectos comerciales.</p>
+                        </div>
+                    </div>
+                    <!-- Ingeniero 2 -->
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="engineer-card text-center p-4 bg-white rounded shadow-sm h-100">
+                            <div class="engineer-image-wrapper mb-3">
+                                <img src="assets/img/ingeniero2.jpg" alt="Ingeniero 2" class="img-fluid rounded-circle" style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80'">
+                            </div>
+                            <h5 class="fw-bold">Ing. Nombre Apellido</h5>
+                            <p class="text-gold fw-semibold mb-2">Ingeniería Industrial</p>
+                            <p class="small text-muted">Encargado de la optimización de procesos y logística en los proyectos.</p>
+                        </div>
+                    </div>
+                    <!-- Ingeniero 3 -->
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="engineer-card text-center p-4 bg-white rounded shadow-sm h-100">
+                            <div class="engineer-image-wrapper mb-3">
+                                <img src="assets/img/ingeniero3.jpg" alt="Ingeniero 3" class="img-fluid rounded-circle" style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80'">
+                            </div>
+                            <h5 class="fw-bold">Ing. Nombre Apellido</h5>
+                            <p class="text-gold fw-semibold mb-2">Ingeniería de Sistemas</p>
+                            <p class="small text-muted">Responsable de la implementación tecnológica y seguridad en las edificaciones.</p>
+                        </div>
+                    </div>
+                    <!-- Ingeniero 4 -->
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                        <div class="engineer-card text-center p-4 bg-white rounded shadow-sm h-100">
+                            <div class="engineer-image-wrapper mb-3">
+                                <img src="assets/img/ingeniero4.jpg" alt="Ingeniero 4" class="img-fluid rounded-circle" style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80'">
+                            </div>
+                            <h5 class="fw-bold">Ing. Nombre Apellido</h5>
+                            <p class="text-gold fw-semibold mb-2">Ingeniería Ambiental</p>
+                            <p class="small text-muted">Garantiza el cumplimiento de normativas y sostenibilidad en cada proyecto.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CON MAPA -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand">
+                        <img src="assets/img/LOGO.png" alt="GV12" class="footer-logo-img">
+                    </div>
+                    <p class="footer-description">Especialistas en alquiler y venta de locales comerciales y galerías.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/grupovision12pe/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/grupovision12_pe/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/grupovision12" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-col">
+                        <h5>Navegación</h5>
+                        <ul class="footer-links">
+                            <li><a href="#inicio">Inicio</a></li>
+                            <li><a href="#nosotros">Nosotros</a></li>
+                            <li><a href="#proyectos">Proyectos</a></li>
+                            <li><a href="#equipo">Equipo</a></li>
+                            <li><a href="contacto.html">Contacto</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-col">
+                        <h5>Contacto</h5>
+                        <ul class="footer-contact">
+                            <li><i class="fas fa-map-marker-alt"></i> <a href="https://www.google.com/maps/search/?api=1&query=-12.054594126562296,-77.03556743975349" target="_blank" rel="noopener">Jr. Ilo 223, Lima</a></li>
+                            <li><i class="fas fa-phone"></i> <a href="https://wa.me/51950527402?text=%C2%A1Hola%21%20Vengo%20de%20su%20sitio%20web%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">+51 950 527 402</a></li>
+                            <li><i class="fas fa-envelope"></i> <a href="https://mail.google.com/mail/?view=cm&fs=1&to=grupovision12@hotmail.com&su=Consulta%20desde%20el%20sitio%20web" target="_blank" rel="noopener">grupovision12@hotmail.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-map">
+                        <iframe src="https://maps.google.com/maps?q=-12.054594126562296,-77.03556743975349&z=17&output=embed" width="100%" height="200" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Inmobiliaria Grupo Vision 12 EIRL. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALES DE SERVICIOS -->
+    <!-- Modal 1 -->
+    <div class="modal fade" id="modalServicio1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Compra y Venta de Inmuebles</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="assets/img/servicio1.jpg" class="img-fluid rounded mb-3 w-100" alt="Compra y Venta" onerror="this.src='https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80'">
+                    <p>Te acompañamos en todo el proceso de compra y venta de tu inmueble. Desde la primera consulta hasta la firma en notaría, nuestros corredores especializados te brindan asesoría personalizada, negocian las mejores condiciones del mercado y se encargan de todos los trámites necesarios para que tu transacción sea segura, transparente y exitosa.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal 2 -->
+    <div class="modal fade" id="modalServicio2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Alquiler de Propiedades</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="assets/img/servicio2.jpg" class="img-fluid rounded mb-3 w-100" alt="Alquiler" onerror="this.src='https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800&q=80'">
+                    <p>Gestionamos el alquiler de tu propiedad de forma integral. Nos encargamos de la promoción del inmueble, la selección rigurosa de inquilinos con verificación de referencias, la elaboración del contrato de arrendamiento y el seguimiento durante toda la vigencia.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal 3 -->
+    <div class="modal fade" id="modalServicio3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Tasación y Avalúo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="assets/img/servicio3.jpg" class="img-fluid rounded mb-3 w-100" alt="Tasación" onerror="this.src='https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80'">
+                    <p>Conocer el valor real de tu propiedad es fundamental para tomar decisiones acertadas. Realizamos tasaciones y avalúos profesionales basados en un análisis detallado del mercado, la ubicación y las tendencias actuales.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal 4 -->
+    <div class="modal fade" id="modalServicio4" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Gestión de Propiedades</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="assets/img/servicio4.jpg" class="img-fluid rounded mb-3 w-100" alt="Gestión" onerror="this.src='https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80'">
+                    <p>Nos encargamos de la administración completa de tu inmueble para que tú no tengas que preocuparte por nada. Desde el cobro puntual de las rentas, la coordinación del mantenimiento y la atención a los inquilinos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal 5 -->
+    <div class="modal fade" id="modalServicio5" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Inversión Inmobiliaria</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="assets/img/servicio5.jpg" class="img-fluid rounded mb-3 w-100" alt="Inversión" onerror="this.src='https://images.unsplash.com/photo-1579532537598-459ecdaf39cc?w=800&q=80'">
+                    <p>Te ayudamos a hacer crecer tu patrimonio a través de inversiones inmobiliarias inteligentes. Analizamos oportunidades, evaluamos la rentabilidad potencial y te asesoramos sobre las mejores zonas de crecimiento.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal 6 -->
+    <div class="modal fade" id="modalServicio6" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Consultoría Inmobiliaria</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="assets/img/servicio6.jpg" class="img-fluid rounded mb-3 w-100" alt="Consultoría" onerror="this.src='https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80'">
+                    <p>Ofrecemos asesoría especializada para emprendedores, inversionistas y empresas del sector inmobiliario. Realizamos estudios de mercado y diseñamos estrategias comerciales personalizadas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/51950527402?text=%C2%A1Hola%21%20Vengo%20de%20su%20sitio%20web%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n." target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

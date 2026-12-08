@@ -1,0 +1,342 @@
+// ============================================
+// 1. INICIALIZAR ANIMACIONES AOS
+// ============================================
+AOS.init({
+    duration: 800,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 80
+});
+
+// ============================================
+// 2. EFECTO NAVBAR AL HACER SCROLL
+// ============================================
+const navbar = document.getElementById('mainNavbar');
+
+if (navbar) {
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+}
+
+// ============================================
+// 3. CERRAR MENÚ MÓVIL AL HACER CLIC
+// ============================================
+const navLinks = document.querySelectorAll('.nav-link');
+const menuToggle = document.getElementById('navbarNav');
+
+if (menuToggle) {
+    const bsCollapse = new bootstrap.Collapse(menuToggle, { toggle: false });
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (menuToggle.classList.contains('show')) {
+                bsCollapse.hide();
+            }
+        });
+    });
+}
+
+// ============================================
+// 4. RESALTAR ENLACE ACTIVO (SOLUCIÓN DEFINITIVA PARA BFCACHE)
+// ============================================
+const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+
+function updateActiveLink() {
+    const navbarHeight = navbar ? navbar.offsetHeight : 80;
+    let currentSection = '';
+
+    // 1. Detectar en qué sección estamos (solo si hay secciones)
+    const sections = document.querySelectorAll('section[id]');
+    if (sections.length > 0) {
+        sections.forEach(section => {
+            // Restamos la altura del navbar + 50px de margen de seguridad
+            const sectionTop = section.offsetTop - navbarHeight - 50;
+            if (window.scrollY >= sectionTop) {
+                currentSection = section.getAttribute('id');
+            }
+        });
+    }
+
+    // 2. Aplicar la clase 'active'
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        const href = link.getAttribute('href');
+
+        // CASO A: Estamos en una página externa (blog.html, contacto.html)
+        if (!href.startsWith('#')) {
+            if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+                link.classList.add('active');
+            }
+        } 
+        // CASO B: Estamos en index.html navegando por secciones
+        else if (currentPage === 'index.html' || currentPage === '') {
+            // Si coincide con la sección detectada
+            if (href === '#' + currentSection) {
+                link.classList.add('active');
+            }
+            // FORZAR "Inicio" si estamos muy arriba en la página (scroll menor a 50px)
+            if (window.scrollY < 50 && href === '#inicio') {
+                link.classList.add('active');
+            }
+        }
+    });
+}
+
+// 3. Ejecutar la función en los momentos CLAVE
+if (currentPage === 'index.html' || currentPage === '') {
+    // Al hacer scroll normal
+    window.addEventListener('scroll', updateActiveLink);
+    
+    // Al cargar la página (con un pequeño retraso para que el navegador restaure el scroll si viene del botón "Atrás")
+    window.addEventListener('load', () => {
+        setTimeout(updateActiveLink, 150);
+    });
+    
+    // Cuando el navegador "descongela" la página desde la caché (Botón Atrás)
+    window.addEventListener('pageshow', (event) => {
+        setTimeout(updateActiveLink, 150);
+    });
+
+    // Ejecutar inmediatamente por si acaso
+    setTimeout(updateActiveLink, 150);
+} else {
+    // Si estamos en blog.html o contacto.html, solo marcamos ese enlace
+    setTimeout(updateActiveLink, 150);
+}
+
+// ============================================
+// 5. SMOOTH SCROLL PARA ANCLAS (#) - BLINDADO
+// ============================================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        
+        // 🛡️ BLINDAJE: Ignorar enlaces vacíos, o elementos que son controles de Bootstrap (pestañas, modales, dropdowns)
+        if (targetId === '#' || targetId.length <= 1 || this.hasAttribute('data-bs-toggle') || this.getAttribute('role') === 'tab') {
+            return; // No hacer nada, dejar que Bootstrap maneje el clic
+        }
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+            e.preventDefault();
+            const navbarHeight = navbar ? navbar.offsetHeight : 80;
+            const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+            
+            window.scrollTo({ 
+                top: targetPosition, 
+                behavior: 'smooth' 
+            });
+        }
+    });
+});
+
+// ============================================
+// 6. FORMULARIO DE CONTACTO CON FORMSPREE
+// ============================================
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = this.querySelector('button[type="submit"]');
+        const originalText = btn.innerHTML;
+        const feedback = document.getElementById('formFeedback');
+        
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Enviando...';
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+
+        try {
+            const response = await fetch(this.action, {
+                method: 'POST',
+                body: new FormData(this),
+                headers: { 'Accept': 'application/json' }
+            });
+
+            const data = await response.json().catch(() => ({}));
+            if (feedback) feedback.textContent = '';
+
+            if (response.ok && data.ok) {
+                if (feedback) { feedback.className = 'form-feedback ok'; feedback.textContent = 'Gracias, recibimos tu mensaje. Te responderemos pronto.'; }
+                btn.innerHTML = '<i class="fas fa-check me-2"></i>¡Mensaje Enviado!';
+                btn.style.background = '#28a745';
+                btn.style.borderColor = '#28a745';
+                btn.style.color = '#ffffff';
+                this.reset();
+                if (data.token && window.gvChat) window.gvChat.abrir(data.token);
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                    btn.style.background = '';
+                    btn.style.borderColor = '';
+                    btn.style.color = '';
+                }, 3000);
+            } else { throw new Error(data.error || 'Error'); }
+        } catch (error) {
+            if (feedback) { feedback.className = 'form-feedback err'; feedback.textContent = (error.message && error.message !== 'Error') ? error.message : 'No se pudo enviar. Inténtalo de nuevo.'; }
+            btn.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i>Error al enviar';
+            btn.style.background = '#dc3545';
+            btn.style.borderColor = '#dc3545';
+            btn.style.color = '#ffffff';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                btn.style.background = '';
+                btn.style.borderColor = '';
+                btn.style.color = '';
+            }, 3000);
+        }
+    });
+}
+// ============================================
+// 6b. CHAT CON EL STAFF (se abre al enviar el formulario de contacto)
+// ============================================
+(function () {
+    const box = document.getElementById('gvChat');
+    if (!box) return;
+    const form = document.getElementById('contactForm');
+    const log = document.getElementById('gvChatLog');
+    const chatForm = document.getElementById('gvChatForm');
+    const txt = document.getElementById('gvChatTxt');
+    const err = document.getElementById('gvChatErr');
+    const KEY = 'gv12_chat';
+    let token = null, ultimo = 0, timer = null;
+
+    const hora = ts => {
+        const d = new Date(ts + 'Z');
+        return isNaN(d) ? '' : d.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Lima' });
+    };
+    const pintar = m => {
+        if (m.id <= ultimo) return;
+        ultimo = m.id;
+        const d = document.createElement('div');
+        d.className = 'gv-msg ' + (m.autor === 'cliente' ? 'gv-msg-me' : 'gv-msg-them');
+        d.appendChild(document.createTextNode(m.texto));
+        const s = document.createElement('small');
+        s.textContent = m.autor === 'cliente' ? hora(m.ts) : (m.autor === 'staff' && m.staff ? m.staff : 'Grupo Vision 12') + ' · ' + hora(m.ts);
+        d.appendChild(s);
+        log.appendChild(d);
+        log.scrollTop = log.scrollHeight;
+    };
+    const traer = async () => {
+        if (!token) return;
+        try {
+            const r = await fetch('/api/chat/' + encodeURIComponent(token) + '?desde=' + ultimo, { cache: 'no-store' });
+            if (r.status === 404) return cerrar();
+            const j = await r.json();
+            (j.mensajes || []).forEach(pintar);
+        } catch (e) { /* sin conexión: se reintenta en el siguiente ciclo */ }
+    };
+    function abrir(t) {
+        token = t; ultimo = 0; log.textContent = ''; err.textContent = '';
+        try { sessionStorage.setItem(KEY, t); } catch (e) {}
+        if (form) form.hidden = true;
+        box.hidden = false;
+        traer();
+        clearInterval(timer);
+        timer = setInterval(() => { if (!document.hidden) traer(); }, 4000);
+        setTimeout(() => txt.focus(), 50);
+    }
+    function cerrar() {
+        clearInterval(timer);
+        token = null;
+        try { sessionStorage.removeItem(KEY); } catch (e) {}
+        box.hidden = true;
+        if (form) form.hidden = false;
+    }
+    const enviar = async texto => {
+        texto = texto.trim();
+        if (!texto || !token) return;
+        err.textContent = '';
+        try {
+            const r = await fetch('/api/chat/' + encodeURIComponent(token), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ texto })
+            });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok || !j.ok) throw new Error(j.error || 'No se pudo enviar.');
+            txt.value = '';
+            traer();
+        } catch (e) { err.textContent = e.message || 'No se pudo enviar. Inténtalo de nuevo.'; }
+    };
+
+    chatForm.addEventListener('submit', e => { e.preventDefault(); enviar(txt.value); });
+    document.getElementById('gvChatChips').addEventListener('click', e => {
+        const b = e.target.closest('button[data-t]');
+        if (b) enviar(b.dataset.t);
+    });
+    document.getElementById('gvChatClose').addEventListener('click', cerrar);
+    window.gvChat = { abrir, cerrar };
+
+    try { const t = sessionStorage.getItem(KEY); if (t) abrir(t); } catch (e) {}
+})();
+
+// ============================================
+// 7. INICIALIZAR CARRUSEL CON AUTO-PLAY
+// ============================================
+const heroCarousel = document.getElementById('heroCarousel');
+if (heroCarousel) {
+    // Inicializar carousel con Bootstrap
+    const carousel = new bootstrap.Carousel(heroCarousel, {
+        interval: 4000,      // Cambia cada 4 segundos
+        ride: 'carousel',    // Auto-play activado
+        wrap: true,          // Vuelve al inicio después del último
+        pause: 'hover'       // Se pausa al pasar el mouse (opcional)
+    });
+}
+
+// ============================================
+// 8. SESIÓN: "Ingresar" pasa a "Cerrar sesión" si hay usuario logueado
+// ============================================
+(function () {
+    const auth = document.getElementById('navAuth');
+    if (!auth) return;
+    fetch('/api/sesion', { cache: 'no-store', credentials: 'same-origin' })
+        .then(r => r.json())
+        .then(j => {
+            if (!j || !j.logged) return;
+            auth.innerHTML = '<i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión';
+            auth.setAttribute('href', '#');
+            auth.addEventListener('click', e => {
+                e.preventDefault();
+                const f = document.createElement('form');
+                f.method = 'post';
+                f.action = '/logout';
+                const i = document.createElement('input');
+                i.type = 'hidden'; i.name = 'csrf_token'; i.value = j.csrf;
+                f.appendChild(i);
+                document.body.appendChild(f);
+                f.submit();
+            });
+            const panel = document.getElementById('navPanel');
+            if (panel && j.panel) panel.classList.remove('d-none');
+        })
+        .catch(() => { /* sin conexión: se deja "Ingresar" */ });
+})();
+
+// ============================================
+// 9. FLECHITA junto al Brochure: ocultar / mostrar los enlaces del menú (por defecto se ven)
+// ============================================
+(function () {
+    const btn = document.getElementById('toggleMenu');
+    const links = document.getElementById('navMenuLinks');
+    if (!btn || !links) return;
+    const icon = btn.querySelector('i');
+    btn.addEventListener('click', () => {
+        const ocultar = !links.classList.contains('menu-oculto');
+        links.classList.toggle('menu-oculto', ocultar);
+        btn.setAttribute('aria-expanded', String(!ocultar));
+        const t = ocultar ? 'Mostrar menú' : 'Ocultar menú';
+        btn.setAttribute('aria-label', t);
+        btn.title = t;
+        icon.className = 'fas ' + (ocultar ? 'fa-chevron-down' : 'fa-chevron-up');
+    });
+})();
