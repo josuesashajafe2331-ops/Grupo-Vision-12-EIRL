@@ -1146,3 +1146,18 @@ footer .footer-logo-img,
     margin-top: 14px;
     text-align: center;
 }
+/* Mantener el botón de la flecha en su misma posición al ocultar el menú */
+#mainNavbar .navbar-collapse {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+}
+
+#mainNavbar .toggle-menu {
+    position: fixed;
+    top: 18px;
+    right: 28px;
+    z-index: 1060;
+    margin-left: 0 !important;
+}
