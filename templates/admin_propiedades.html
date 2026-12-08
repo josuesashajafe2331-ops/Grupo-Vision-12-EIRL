@@ -1,57 +1,218 @@
 {% extends "admin_base.html" %}
 {% block title %}Propiedades en Venta{% endblock %}
 {% block content %}
-<h1>Propiedades en Venta</h1>
-<p class="muted">Solo los administradores pueden añadir o eliminar propiedades en la página principal.</p>
+<style>
+  .prop-form-card {
+    padding: 32px !important;
+    margin-bottom: 36px;
+    border-radius: 16px;
+  }
+  .prop-form-card h2 {
+    margin: 0 0 24px 0;
+    font-size: 1.55rem;
+    font-family: 'Playfair Display', serif;
+  }
+  .prop-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .prop-field label {
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+  }
+  .prop-field input[type="text"],
+  .prop-field select,
+  .prop-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 16px;
+    font-size: 1.05rem;
+    font-family: inherit;
+    color: #111827;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+  }
+  .prop-field input[type="text"]:focus,
+  .prop-field select:focus,
+  .prop-field textarea:focus {
+    border-color: #c5a059;
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.25);
+  }
+  .prop-field textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+  .prop-field input[type="file"] {
+    font-size: 1rem;
+    color: #e2e8f0;
+    padding: 10px 0;
+  }
+  .prop-submit-wrap {
+    margin-top: 10px;
+  }
+  .prop-submit-wrap .btn-gold {
+    font-size: 1.08rem;
+    padding: 14px 28px;
+    border-radius: 10px;
+  }
 
-<section class="card-navy" style="margin-bottom: 24px;">
-  <h2 style="margin-top:0;font-size:1.2rem;">Nueva propiedad</h2>
+  /* Cuadrícula y tarjetas al tamaño del ejemplo de referencia */
+  .prop-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 380px));
+    gap: 28px;
+    align-items: stretch;
+  }
+  .prop-preview-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+  }
+  .prop-preview-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 245px;
+    overflow: hidden;
+    background: #f1f5f9;
+  }
+  .prop-preview-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .prop-preview-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: #c5a059;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+  .prop-preview-body {
+    padding: 24px 24px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .prop-preview-title {
+    margin: 0 0 10px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #0b132b;
+    line-height: 1.25;
+  }
+  .prop-preview-loc {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #c5a059;
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .prop-preview-desc {
+    margin: 0 0 20px 0;
+    color: #64748b;
+    font-size: 1rem;
+    line-height: 1.55;
+    flex: 1;
+  }
+  .prop-preview-footer {
+    border-top: 1px solid #f1f5f9;
+    padding-top: 14px;
+    display: flex;
+    justify-content: flex-end;
+  }
+</style>
+
+<h1>Propiedades en Venta</h1>
+<p class="muted" style="font-size: 1.05rem; margin-bottom: 24px;">Solo los administradores pueden añadir o eliminar propiedades en la página principal.</p>
+
+<section class="card-navy prop-form-card">
+  <h2>Nueva propiedad</h2>
   <form method="post" action="/admin/propiedades/crear" enctype="multipart/form-data">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-    <label for="nombre">Nombre de la propiedad</label>
-    <input id="nombre" name="nombre" type="text" maxlength="120" placeholder="Ej. Galerías Comerciales" required>
+    <div class="prop-field">
+      <label for="nombre">Nombre de la propiedad:</label>
+      <input id="nombre" name="nombre" type="text" maxlength="120" placeholder="Ej. Galerías Comerciales" required>
+    </div>
 
-    <label for="ubicacion">Ubicación</label>
-    <input id="ubicacion" name="ubicacion" type="text" maxlength="120" placeholder="Ej. Cercado de Lima" required>
+    <div class="prop-field">
+      <label for="ubicacion">Ubicación:</label>
+      <input id="ubicacion" name="ubicacion" type="text" maxlength="120" placeholder="Ej. Cercado de Lima" required>
+    </div>
 
-    <label for="estado">Estado</label>
-    <select id="estado" name="estado" style="width:100%;padding:10px 12px;border-radius:8px;margin-bottom:14px;">
-      <option value="DISPONIBLE">DISPONIBLE</option>
-      <option value="EN VENTA">EN VENTA</option>
-      <option value="RESERVADO">RESERVADO</option>
-      <option value="VENDIDO">VENDIDO</option>
-    </select>
+    <div class="prop-field">
+      <label for="estado">Estado:</label>
+      <select id="estado" name="estado">
+        <option value="DISPONIBLE">DISPONIBLE</option>
+        <option value="EN VENTA">EN VENTA</option>
+        <option value="RESERVADO">RESERVADO</option>
+        <option value="VENDIDO">VENDIDO</option>
+      </select>
+    </div>
 
-    <label for="descripcion">Descripción</label>
-    <textarea id="descripcion" name="descripcion" rows="3" maxlength="500" placeholder="Ej. Espacios modernos con alto flujo peatonal para tu negocio." style="width:100%;padding:10px 12px;border-radius:8px;margin-bottom:14px;" required></textarea>
+    <div class="prop-field">
+      <label for="descripcion">Descripción:</label>
+      <textarea id="descripcion" name="descripcion" maxlength="500" placeholder="Ej. Espacios modernos con alto flujo peatonal para tu negocio." required></textarea>
+    </div>
 
-    <label for="imagen">Imagen de la propiedad</label>
-    <input id="imagen" name="imagen" type="file" accept=".jpg,.jpeg,.png,.webp,.avif" style="margin-bottom:16px;" required>
+    <div class="prop-field">
+      <label for="imagen">Imagen:</label>
+      <input id="imagen" name="imagen" type="file" accept=".jpg,.jpeg,.png,.webp,.avif" required>
+    </div>
 
-    <button class="btn-gold" type="submit">Publicar propiedad</button>
+    <div class="prop-submit-wrap">
+      <button class="btn-gold" type="submit">Publicar propiedad</button>
+    </div>
   </form>
 </section>
 
-<div class="grid">
+<div class="prop-cards-grid">
 {% for p in propiedades %}
-  <article class="card-navy">
-    <img src="/{{ p.imagen }}" alt="{{ p.nombre }}" style="width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:12px;">
-    <header style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <strong>{{ p.nombre }}</strong>
-      <span class="badge ok">{{ p.estado }}</span>
-    </header>
-    <small style="display:block;margin:6px 0;opacity:.85;">📍 {{ p.ubicacion }}</small>
-    <p class="msg-text">{{ p.descripcion }}</p>
-    <footer class="actions">
-      <form method="post" action="/admin/propiedades/{{ p.id }}/eliminar" onsubmit="return confirm('¿Eliminar {{ p.nombre }}?')">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button class="btn-danger" type="submit">Eliminar</button>
-      </form>
-    </footer>
+  <article class="prop-preview-card">
+    <div class="prop-preview-img-wrap">
+      <span class="prop-preview-badge">{{ p.estado }}</span>
+      <img src="/{{ p.imagen }}" alt="{{ p.nombre }}">
+    </div>
+    <div class="prop-preview-body">
+      <h3 class="prop-preview-title">{{ p.nombre }}</h3>
+      <div class="prop-preview-loc">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+        </svg>
+        <span>{{ p.ubicacion }}</span>
+      </div>
+      <p class="prop-preview-desc">{{ p.descripcion }}</p>
+      <div class="prop-preview-footer">
+        <form method="post" action="/admin/propiedades/{{ p.id }}/eliminar" onsubmit="return confirm('¿Eliminar {{ p.nombre }}?')">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn-danger" type="submit">Eliminar</button>
+        </form>
+      </div>
+    </div>
   </article>
 {% else %}
-  <div class="empty">Aún no hay propiedades publicadas.</div>
+  <div class="empty" style="font-size: 1.05rem; padding: 36px;">Aún no hay propiedades publicadas.</div>
 {% endfor %}
 </div>
 {% endblock %}
