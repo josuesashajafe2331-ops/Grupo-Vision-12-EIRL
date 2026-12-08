@@ -80,3 +80,18 @@ button,.btn-outline-navy{font:inherit;cursor:pointer}
 .chat-adm-form input:focus{outline:none;border-color:var(--gold)}
 .chat-adm-err{color:#ffb3b3;font-size:.85rem;min-height:1.2em;margin-top:6px}
 @media(max-width:640px){.stats{grid-template-columns:1fr}.admin-brand span{font-size:.95rem}}
+/* Logo GV12 en blanco sobre fondos azul marino */
+.navbar:not(.scrolled) .brand-logo-img,
+footer .footer-logo-img,
+.page-header .brand-logo-img,
+.card-navy .brand-logo-img,
+.admin-top .admin-brand img,
+.auth-wrap .auth-logo img {
+    filter: brightness(0) invert(1);
+    transition: filter 0.25s ease;
+}
+
+/* Si el navbar se vuelve blanco al hacer scroll, recupera el color original */
+.navbar.scrolled .brand-logo-img {
+    filter: none;
+}
