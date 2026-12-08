@@ -11,12 +11,16 @@ from flask import (Flask, abort, flash, g, jsonify, redirect, render_template,
                    request, send_from_directory, session, url_for)
 from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash, generate_password_hash
+from werkzeug.utils import secure_filename
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 SITE_DIR = os.path.join(BASE_DIR, "site")
+UPLOADS_DIR = os.path.join(SITE_DIR, "assets", "img", "propiedades")
 INSTANCE_DIR = os.environ.get("INSTANCE_DIR") or os.path.join(BASE_DIR, "instance")
 os.makedirs(INSTANCE_DIR, exist_ok=True)
+os.makedirs(UPLOADS_DIR, exist_ok=True)
 
+ALLOWED_EXT = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
 PRODUCTION = bool(os.environ.get("RENDER") or os.environ.get("PRODUCTION"))
 ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "grupovision12@hotmail.com").strip().lower()
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -46,7 +50,7 @@ app.config.update(
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=PRODUCTION,
     PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
-    MAX_CONTENT_LENGTH=32 * 1024,
+    MAX_CONTENT_LENGTH=8 * 1024 * 1024,
 )
 if PRODUCTION:  # detrás del proxy de Render: IP y https reales
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
@@ -126,6 +130,10 @@ def init_db():
             id {pk}, mensaje_id INTEGER NOT NULL, autor TEXT NOT NULL,
             staff_nombre TEXT, texto TEXT NOT NULL, creado TEXT NOT NULL)""",
         "CREATE INDEX IF NOT EXISTS idx_chat ON chat (mensaje_id, id)",
+        f"""CREATE TABLE IF NOT EXISTS propiedades (
+            id {pk}, nombre TEXT NOT NULL, ubicacion TEXT NOT NULL,
+            descripcion TEXT NOT NULL, estado TEXT NOT NULL DEFAULT 'DISPONIBLE',
+            imagen TEXT NOT NULL, creado TEXT NOT NULL)""",
     ]
     conn = _connect()
     try:
@@ -133,7 +141,6 @@ def init_db():
         for s in stmts:
             cur.execute(s)
         conn.commit()
-        # migración: columnas nuevas de "mensajes" para el chat con el staff
         for col, ddl in (
             ("token", "TEXT"),
             ("chat_nuevos", "INTEGER NOT NULL DEFAULT 0"),
@@ -145,7 +152,6 @@ def init_db():
                 cur.execute("PRAGMA table_info(mensajes)")
                 if col not in [r[1] for r in cur.fetchall()]:
                     cur.execute(f"ALTER TABLE mensajes ADD COLUMN {col} {ddl}")
-        # migración: "sesion_v" permite cerrar a la fuerza todas las sesiones de una cuenta
         if USE_PG:
             cur.execute("ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS sesion_v INTEGER NOT NULL DEFAULT 0")
         else:
@@ -172,7 +178,7 @@ def ensure_admin():
               "VALUES (?, ?, ?, 'admin', 1, ?)",
               ("Grupo Vision 12", ADMIN_EMAIL, generate_password_hash(pwd), ahora()), commit=True)
         except Exception:
-            return  # otro proceso ya la creó
+            return
         print("\n" + "=" * 60)
         print(" CUENTA ADMIN CREADA")
         print(" Correo     :", ADMIN_EMAIL)
@@ -208,7 +214,10 @@ def csrf_token():
 
 @app.before_request
 def csrf_protect():
-    if request.method == "POST" and request.path != "/api/contacto" and not request.path.startswith("/api/chat/"):
+    if (request.method == "POST"
+            and request.path != "/api/contacto"
+            and not request.path.startswith("/api/chat/")
+            and request.path != "/admin/propiedades/crear"):
         token = (request.form.get("csrf_token") or "").encode()
         if not token or not secrets.compare_digest(token, session.get("csrf", "").encode()):
             abort(400, "Solicitud no válida. Recarga la página e inténtalo de nuevo.")
@@ -230,7 +239,7 @@ def current_user():
         u = q("SELECT id, nombre, email, rol, aprobado, sesion_v FROM usuarios WHERE id = ?",
               (uid,), one=True) if uid else None
         if u and int(u["sesion_v"] or 0) != int(session.get("sv", 0)):
-            u = None  # sesión cerrada a la fuerza (cerrar_sesion_usuario.py)
+            u = None
             session.clear()
         g._user = u
     return g._user
@@ -241,7 +250,6 @@ def es_personal(u):
 
 
 def destino(u):
-    """Admin/staff entran al panel; el usuario normal vuelve al sitio."""
     return url_for("admin_home") if es_personal(u) else "/"
 
 
@@ -254,7 +262,7 @@ def login_required(admin=False):
                 session.clear()
                 return redirect(url_for("login"))
             if u["rol"] not in ("admin", "staff"):
-                abort(403)  # usuario normal: sin acceso al panel
+                abort(403)
             if admin and u["rol"] != "admin":
                 abort(403)
             return fn(*a, **kw)
@@ -306,7 +314,7 @@ def inicio():
 @app.post("/api/contacto")
 def api_contacto():
     f = request.form
-    if f.get("website"):  # campo trampa para robots
+    if f.get("website"):
         return jsonify(ok=True)
     ip = request.remote_addr or "?"
     if demasiados("contacto", ip, 5, 600):
@@ -398,6 +406,73 @@ def api_chat_finalizar(token):
     return jsonify(ok=True)
 
 
+# ---------------------------------------------------------------- propiedades (público + admin)
+@app.get("/api/propiedades")
+def api_propiedades():
+    rows = q("SELECT id, nombre, ubicacion, descripcion, estado, imagen FROM propiedades ORDER BY id DESC")
+    return jsonify(ok=True, propiedades=rows)
+
+
+@app.get("/admin/propiedades")
+@login_required(admin=True)
+def admin_propiedades():
+    rows = q("SELECT * FROM propiedades ORDER BY id DESC")
+    return render_template("admin_propiedades.html", propiedades=rows, active="propiedades")
+
+
+@app.post("/admin/propiedades/crear")
+@login_required(admin=True)
+def admin_propiedades_crear():
+    token = (request.form.get("csrf_token") or "").encode()
+    if not token or not secrets.compare_digest(token, session.get("csrf", "").encode()):
+        abort(400, "Solicitud no válida. Recarga la página e inténtalo de nuevo.")
+
+    nombre = (request.form.get("nombre") or "").strip()
+    ubicacion = (request.form.get("ubicacion") or "").strip()
+    descripcion = (request.form.get("descripcion") or "").strip()
+    estado = (request.form.get("estado") or "DISPONIBLE").strip().upper()
+    archivo = request.files.get("imagen")
+
+    if not nombre or not ubicacion or not descripcion:
+        flash("Completa el nombre, ubicación y descripción de la propiedad.", "error")
+        return redirect(url_for("admin_propiedades"))
+
+    if not archivo or not archivo.filename:
+        flash("Selecciona una imagen para la propiedad.", "error")
+        return redirect(url_for("admin_propiedades"))
+
+    ext = os.path.splitext(secure_filename(archivo.filename))[1].lower()
+    if ext not in ALLOWED_EXT:
+        flash("Formato de imagen no válido (usa JPG, PNG, WEBP o AVIF).", "error")
+        return redirect(url_for("admin_propiedades"))
+
+    filename = f"prop_{secrets.token_hex(8)}{ext}"
+    archivo.save(os.path.join(UPLOADS_DIR, filename))
+    ruta_web = f"assets/img/propiedades/{filename}"
+
+    q("INSERT INTO propiedades (nombre, ubicacion, descripcion, estado, imagen, creado) "
+      "VALUES (?, ?, ?, ?, ?, ?)",
+      (nombre[:120], ubicacion[:120], descripcion[:500], estado[:40], ruta_web, ahora()), commit=True)
+    flash("Propiedad publicada correctamente.", "ok")
+    return redirect(url_for("admin_propiedades"))
+
+
+@app.post("/admin/propiedades/<int:pid>/eliminar")
+@login_required(admin=True)
+def admin_propiedades_eliminar(pid):
+    prop = q("SELECT imagen FROM propiedades WHERE id = ?", (pid,), one=True)
+    if prop:
+        img_path = os.path.join(SITE_DIR, prop["imagen"].replace("/", os.sep))
+        if os.path.exists(img_path):
+            try:
+                os.remove(img_path)
+            except OSError:
+                pass
+        q("DELETE FROM propiedades WHERE id = ?", (pid,), commit=True)
+        flash("Propiedad eliminada.", "ok")
+    return redirect(url_for("admin_propiedades"))
+
+
 # ---------------------------------------------------------------- login / registro
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -480,7 +555,6 @@ def logout():
 
 @app.get("/api/sesion")
 def api_sesion():
-    """Estado de sesión para el sitio estático (botón Ingresar / Cerrar sesión)."""
     u = current_user()
     resp = jsonify(logged=bool(u), panel=es_personal(u), email=u["email"] if u else "",
                    csrf=csrf_token() if u else "")
@@ -522,7 +596,6 @@ def mensajes():
 @app.get("/admin/mensajes/lista")
 @login_required()
 def mensajes_lista():
-    """Fragmento HTML (estadísticas + lista) que el panel pide cada pocos segundos."""
     resp = app.make_response(render_template("_mensajes_lista.html", **_datos_mensajes()))
     resp.headers["Cache-Control"] = "no-store"
     return resp
