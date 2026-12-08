@@ -1085,18 +1085,18 @@ footer {
   box-shadow:0 4px 15px rgba(197,160,89,.4);transform:translateY(-2px);transition:var(--transition)}
 .sell-cta-btn:hover{background:transparent;color:var(--color-accent);transform:translateY(-5px);box-shadow:0 10px 25px rgba(197,160,89,.45)}
 @media(max-width:767px){.sell-cta{padding:40px 22px;margin-top:50px}.sell-cta-title{font-size:1.65rem}.sell-cta-text{font-size:.95rem}}
-/* Logo GV12 en blanco sobre fondos azul marino */
+/* Logo GV12 en blanco SOLO sobre fondos azul marino */
 .navbar:not(.scrolled) .brand-logo-img,
 footer .footer-logo-img,
 .page-header .brand-logo-img,
-.card-navy .brand-logo-img,
-.admin-top .admin-brand img,
-.auth-wrap .auth-logo img {
+.card-navy .brand-logo-img {
     filter: brightness(0) invert(1);
     transition: filter 0.25s ease;
 }
 
-/* Si el navbar se vuelve blanco al hacer scroll, recupera el color original */
-.navbar.scrolled .brand-logo-img {
+/* Recupera su color original en barras blancas o en el login */
+.navbar.scrolled .brand-logo-img,
+.auth-wrap .auth-logo img,
+.admin-top .admin-brand img {
     filter: none;
 }
