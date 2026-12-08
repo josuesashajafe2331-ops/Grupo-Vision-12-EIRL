@@ -15,6 +15,12 @@
     <a href="/admin" class="admin-brand"><img src="/assets/img/LOGO.png" alt="GV12"><span>Panel de administración</span></a>
     <div class="admin-user">
       <span>{{ user.nombre }} <em>{{ 'Administrador' if user.rol == 'admin' else 'Staff' }}</em></span>
+      <nav class="admin-tabs">
+    <a class="{{ 'on' if active == 'mensajes' }}" href="/admin/mensajes">Mensajes</a>
+    {% if user.rol == 'admin' %}
+    <a class="{{ 'on' if active == 'propiedades' }}" href="/admin/propiedades">Propiedades</a>
+    {% endif %}
+      </nav>
       <a class="btn-outline-navy" href="/">Ver sitio</a>
       <form method="post" action="/logout">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
