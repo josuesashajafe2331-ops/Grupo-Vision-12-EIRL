@@ -35,7 +35,7 @@
                 <ul class="navbar-nav ms-auto" id="navMenuLinks">
                     <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
                     <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#publicar-propiedad">Publicar</a></li>
                     <li class="nav-item"><a class="nav-link" href="#equipo">Equipo</a></li>
                     <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
                     <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
@@ -61,9 +61,7 @@
                 <!-- Slide 1: Corretaje -->
                 <div class="carousel-item active" data-bs-interval="4000">
                     <img src="assets/img/agentes corredores.jpg" class="d-block w-100 hero-carousel-img" alt="Equipo Inmobiliario">
-                    <!-- Overlay movido DENTRO del slide, justo debajo de la imagen -->
                     <div class="hero-overlay"></div>
-                    <!-- z-index: 10 garantiza que el texto esté SIEMPRE por encima del overlay -->
                     <div class="carousel-caption-custom" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; width: 90%; max-width: 900px; text-align: center;">
                         <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1000">
                             TU ALIADO ESTRATÉGICO EN <span class="text-gold">CORRETAJE INMOBILIARIO</span>
@@ -94,8 +92,8 @@
                             Especialistas en galerías, ferreterías, pollerías y espacios comerciales estratégicos en el corazón de Lima.
                         </p>
                         <div class="hero-buttons d-flex justify-content-center gap-3 flex-wrap" data-aos="fade-up" data-aos-delay="400">
-                            <a href="#proyectos" class="btn-brochure-hero">
-                                <i class="fas fa-building me-2"></i>VER PROYECTOS
+                            <a href="#publicar-propiedad" class="btn-brochure-hero">
+                                <i class="fas fa-building me-2"></i>PUBLICAR PROPIEDAD
                             </a>
                             <a href="https://wa.me/51950527402?text=%C2%A1Hola%21%20Vengo%20de%20su%20sitio%20web%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" class="btn-contact-hero">
                                 <i class="fas fa-phone-alt me-2"></i>CONTÁCTANOS
@@ -164,7 +162,7 @@
                 </li>
             </ul>
 
-            <!-- Contenido de las Pestañas (Con clase stable para evitar saltos) -->
+            <!-- Contenido de las Pestañas -->
             <div class="tab-content tab-content-stable" id="pills-tabContent">
                 <!-- Pestaña Nosotros -->
                 <div class="tab-pane fade show active" id="pills-nosotros" role="tabpanel" aria-labelledby="pills-nosotros-tab">
@@ -316,86 +314,14 @@
         </div>
     </section>
 
-    <!-- PROYECTOS (5 PROYECTOS INCLUYENDO COCHERAS) -->
-    <section id="proyectos" class="projects-section">
+    <!-- CTA: VENDE TU PROPIEDAD -->
+    <section id="publicar-propiedad" class="projects-section">
         <div class="container">
-            <div class="section-header text-center" data-aos="fade-up">
-                <span class="section-subtitle">NUESTROS EMPRENDIMIENTOS</span>
-                <h2 class="section-title">Proyectos <span class="text-gold">Destacados</span></h2>
-            </div>
-            <div class="row g-4 justify-content-center">
-                <!-- Proyecto 1: Galerías -->
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="assets/img/Galeria comercial.jpg" alt="Galerías Comerciales" onerror="this.src='https://images.unsplash.com/photo-1577495508048-b635879837f1?w=600&q=80'">
-                        </div>
-                        <div class="project-content">
-                            <h3>Galerías Comerciales</h3>
-                            <div class="project-location"><i class="fas fa-map-marker-alt"></i> Cercado de Lima</div>
-                            <p>Espacios modernos con alto flujo peatonal para tu negocio.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Proyecto 2: Ferreterías -->
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="assets/img/ferreteria.webp" alt="Ferreterías" onerror="this.src='https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?w=600&q=80'">
-                        </div>
-                        <div class="project-content">
-                            <h3>Ferreterías</h3>
-                            <div class="project-location"><i class="fas fa-map-marker-alt"></i> Cercado de Lima</div>
-                            <p>Locales amplios y estratégicos para el rubro ferretero.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Proyecto 3: Pollerías -->
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="assets/img/Polleria.jpeg" alt="Pollerías" onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80'">
-                        </div>
-                        <div class="project-content">
-                            <h3>Pollerías</h3>
-                            <div class="project-location"><i class="fas fa-map-marker-alt"></i> Cercado de Lima</div>
-                            <p>Infraestructura adaptada para el rubro gastronómico y de pollos.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Proyecto 4: Alquileres Comerciales -->
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="assets/img/Local comercial.avif" alt="Alquileres Comerciales" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80'">
-                        </div>
-                        <div class="project-content">
-                            <h3>Alquileres Comerciales</h3>
-                            <div class="project-location"><i class="fas fa-map-marker-alt"></i> Cercado de Lima</div>
-                            <p>Locales de primer nivel listos para operar con diseño moderno.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Proyecto 5: Cocheras -->
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="assets/img/cocheras.jpg" alt="Cocheras" onerror="this.src='https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=600&q=80'">
-                        </div>
-                        <div class="project-content">
-                            <h3>Cocheras</h3>
-                            <div class="project-location"><i class="fas fa-map-marker-alt"></i> Cercado de Lima</div>
-                            <p>Espacios de estacionamiento seguros, amplios y de fácil acceso para tu vehículo.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-                    <!-- CTA: VENDE TU PROPIEDAD -->
-            <div class="sell-cta" data-aos="fade-up" data-aos-delay="100">
+            <div class="sell-cta mt-0" data-aos="fade-up" data-aos-delay="100">
                 <span class="sell-cta-tag">TU PROPIEDAD, NUESTRA GESTIÓN</span>
                 <h3 class="sell-cta-title">Vende tu propiedad con <span class="text-gold">total respaldo legal.</span></h3>
                 <p class="sell-cta-text">Publica tu inmueble en nuestra cartera exclusiva y deja que nuestro equipo de abogados e inmobiliarios gestione una venta rápida, segura y sin riesgos.</p>
-                <a href="contacto.html" class="sell-cta-btn">Publicar mi propiedad</a>
+                <a href="contacto.html?mensaje=Hola%2C%20equipo%20de%20Inmobiliaria%20Grupo%20Visi%C3%B3n%2012.%20Tengo%20una%20propiedad%20que%20me%20gustar%C3%ADa%20poner%20en%20venta%20a%20trav%C3%A9s%20de%20su%20p%C3%A1gina%20web.%20%C2%BFMe%20podr%C3%ADan%20indicar%20los%20pasos%20para%20envi%C3%A1rsela%20a%20revisi%C3%B3n%3F" class="sell-cta-btn">Publicar mi propiedad</a>
             </div>
         </div>
     </section>
@@ -544,7 +470,7 @@
                         <ul class="footer-links">
                             <li><a href="#inicio">Inicio</a></li>
                             <li><a href="#nosotros">Nosotros</a></li>
-                            <li><a href="#proyectos">Proyectos</a></li>
+                            <li><a href="#publicar-propiedad">Publicar</a></li>
                             <li><a href="#equipo">Equipo</a></li>
                             <li><a href="contacto.html">Contacto</a></li>
                         </ul>
