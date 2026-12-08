@@ -183,6 +183,33 @@
         const aviso = document.getElementById("loginRequeridoAviso");
         const form = document.getElementById("contactForm");
         const emailInput = document.getElementById("email");
+        const msgField = document.getElementById("mensaje");
+        const nombreField = document.getElementById("nombre");
+        const chatTxt = document.getElementById("gvChatTxt");
+        const chatBox = document.getElementById("gvChat");
+        const box = document.getElementById("chatContactoBox");
+
+        const params = new URLSearchParams(window.location.search);
+        const msgParam = params.get("mensaje");
+
+        function aplicarMensaje() {
+            if (!msgParam) return;
+            if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+
+            if (chatBox && !chatBox.hidden && chatTxt) {
+                chatTxt.value = msgParam;
+                if (fieldset && !fieldset.disabled) chatTxt.focus();
+            } else if (msgField) {
+                msgField.value = msgParam;
+                if (fieldset && !fieldset.disabled) {
+                    if (nombreField && !nombreField.value) {
+                        nombreField.focus();
+                    } else {
+                        msgField.focus();
+                    }
+                }
+            }
+        }
 
         function bloquearFormulario() {
             if (fieldset) fieldset.disabled = true;
@@ -195,6 +222,7 @@
             if (emailInput && email && !emailInput.value) {
                 emailInput.value = email;
             }
+            aplicarMensaje();
         }
 
         fetch("/api/sesion", { credentials: "same-origin", cache: "no-store" })
