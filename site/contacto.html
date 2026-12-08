@@ -76,44 +76,53 @@
                 </div>
                 <div class="col-lg-7" data-aos="fade-left">
                     <div class="contact-form-wrapper" id="chatContactoBox">
+                        <div id="loginRequeridoAviso" class="alert alert-warning d-none mb-3" role="alert">
+                            <strong>Debes iniciar sesión para rellenar y enviar este formulario.</strong>
+                            <div class="mt-2 d-flex gap-2 flex-wrap">
+                                <a href="/login" class="btn btn-sm btn-dark">Ingresar</a>
+                                <a href="/registro" class="btn btn-sm btn-outline-dark">Crear cuenta</a>
+                            </div>
+                        </div>
                         <div class="gv-chat-resume" id="gvChatResume" hidden>
                             <div><strong>Tienes una conversación abierta con Grupo Vision 12</strong><span>Tus mensajes siguen guardados.</span></div>
                             <button type="button" id="gvChatResumeBtn">Volver al chat</button>
                         </div>
                         <form id="contactForm" action="/api/contacto" method="POST">
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <div class="form-floating">
-                                        <input type="text" class="form-control" id="nombre" name="nombre" required>
-                                        <label>Nombre completo</label>
+                            <fieldset id="contactFieldset">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control" id="nombre" name="nombre" required>
+                                            <label>Nombre completo</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="email" name="email" required>
+                                            <label>Correo electrónico</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-floating">
+                                            <input type="tel" class="form-control" id="telefono" name="telefono" maxlength="30" placeholder="Teléfono">
+                                            <label>Teléfono o WhatsApp (opcional)</label>
+                                        </div>
+                                    </div>
+                                    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+                                    <div class="col-12">
+                                        <div class="form-floating">
+                                            <textarea class="form-control" id="mensaje" name="mensaje" style="height: 120px" maxlength="2000" required></textarea>
+                                            <label>¿En qué podemos ayudarte?</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" id="btnEnviarContacto" class="btn-gold w-100 border-0">
+                                            <i class="fas fa-paper-plane me-2"></i>Enviar Mensaje
+                                        </button>
+                                        <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-floating">
-                                        <input type="email" class="form-control" id="email" name="email" required>
-                                        <label>Correo electrónico</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <input type="tel" class="form-control" id="telefono" name="telefono" maxlength="30" placeholder="Teléfono">
-                                        <label>Teléfono o WhatsApp (opcional)</label>
-                                    </div>
-                                </div>
-                                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <textarea class="form-control" id="mensaje" name="mensaje" style="height: 120px" maxlength="2000" required></textarea>
-                                        <label>¿En qué podemos ayudarte?</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <button type="submit" class="btn-gold w-100 border-0">
-                                        <i class="fas fa-paper-plane me-2"></i>Enviar Mensaje
-                                    </button>
-                                    <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
-                                </div>
-                            </div>
+                            </fieldset>
                         </form>
                         <section class="gv-chat" id="gvChat" hidden aria-label="Chat con Grupo Vision 12">
                             <header class="gv-chat-head">
@@ -170,24 +179,42 @@
     <script src="assets/js/main.js"></script>
     <script>
     document.addEventListener("DOMContentLoaded", function () {
-        const params = new URLSearchParams(window.location.search);
-        const msgParam = params.get("mensaje");
-        if (!msgParam) return;
+        const fieldset = document.getElementById("contactFieldset");
+        const aviso = document.getElementById("loginRequeridoAviso");
+        const form = document.getElementById("contactForm");
+        const emailInput = document.getElementById("email");
 
-        const box = document.getElementById("chatContactoBox");
-        if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+        function bloquearFormulario() {
+            if (fieldset) fieldset.disabled = true;
+            if (aviso) aviso.classList.remove("d-none");
+        }
 
-        const chatTxt = document.getElementById("gvChatTxt");
-        const chatBox = document.getElementById("gvChat");
-        const msgField = document.getElementById("mensaje");
-        const nombreField = document.getElementById("nombre");
+        function habilitarFormulario(email) {
+            if (fieldset) fieldset.disabled = false;
+            if (aviso) aviso.classList.add("d-none");
+            if (emailInput && email && !emailInput.value) {
+                emailInput.value = email;
+            }
+        }
 
-        if (chatBox && !chatBox.hidden && chatTxt) {
-            chatTxt.value = msgParam;
-            chatTxt.focus();
-        } else if (msgField) {
-            msgField.value = msgParam;
-            if (nombreField) nombreField.focus();
+        fetch("/api/sesion", { credentials: "same-origin", cache: "no-store" })
+            .then(r => r.ok ? r.json() : null)
+            .then(s => {
+                if (s && s.logged) {
+                    habilitarFormulario(s.email);
+                } else {
+                    bloquearFormulario();
+                }
+            })
+            .catch(() => bloquearFormulario());
+
+        if (form) {
+            form.addEventListener("submit", function (e) {
+                if (fieldset && fieldset.disabled) {
+                    e.preventDefault();
+                    bloquearFormulario();
+                }
+            });
         }
     });
     </script>
