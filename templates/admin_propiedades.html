@@ -1,0 +1,57 @@
+{% extends "admin_base.html" %}
+{% block title %}Propiedades en Venta{% endblock %}
+{% block content %}
+<h1>Propiedades en Venta</h1>
+<p class="muted">Solo los administradores pueden añadir o eliminar propiedades en la página principal.</p>
+
+<section class="card-navy" style="margin-bottom: 24px;">
+  <h2 style="margin-top:0;font-size:1.2rem;">Nueva propiedad</h2>
+  <form method="post" action="/admin/propiedades/crear" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="nombre">Nombre de la propiedad</label>
+    <input id="nombre" name="nombre" type="text" maxlength="120" placeholder="Ej. Galerías Comerciales" required>
+
+    <label for="ubicacion">Ubicación</label>
+    <input id="ubicacion" name="ubicacion" type="text" maxlength="120" placeholder="Ej. Cercado de Lima" required>
+
+    <label for="estado">Estado</label>
+    <select id="estado" name="estado" style="width:100%;padding:10px 12px;border-radius:8px;margin-bottom:14px;">
+      <option value="DISPONIBLE">DISPONIBLE</option>
+      <option value="EN VENTA">EN VENTA</option>
+      <option value="RESERVADO">RESERVADO</option>
+      <option value="VENDIDO">VENDIDO</option>
+    </select>
+
+    <label for="descripcion">Descripción</label>
+    <textarea id="descripcion" name="descripcion" rows="3" maxlength="500" placeholder="Ej. Espacios modernos con alto flujo peatonal para tu negocio." style="width:100%;padding:10px 12px;border-radius:8px;margin-bottom:14px;" required></textarea>
+
+    <label for="imagen">Imagen de la propiedad</label>
+    <input id="imagen" name="imagen" type="file" accept=".jpg,.jpeg,.png,.webp,.avif" style="margin-bottom:16px;" required>
+
+    <button class="btn-gold" type="submit">Publicar propiedad</button>
+  </form>
+</section>
+
+<div class="grid">
+{% for p in propiedades %}
+  <article class="card-navy">
+    <img src="/{{ p.imagen }}" alt="{{ p.nombre }}" style="width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:12px;">
+    <header style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <strong>{{ p.nombre }}</strong>
+      <span class="badge ok">{{ p.estado }}</span>
+    </header>
+    <small style="display:block;margin:6px 0;opacity:.85;">📍 {{ p.ubicacion }}</small>
+    <p class="msg-text">{{ p.descripcion }}</p>
+    <footer class="actions">
+      <form method="post" action="/admin/propiedades/{{ p.id }}/eliminar" onsubmit="return confirm('¿Eliminar {{ p.nombre }}?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn-danger" type="submit">Eliminar</button>
+      </form>
+    </footer>
+  </article>
+{% else %}
+  <div class="empty">Aún no hay propiedades publicadas.</div>
+{% endfor %}
+</div>
+{% endblock %}
