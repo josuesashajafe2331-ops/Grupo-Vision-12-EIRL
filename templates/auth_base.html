@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{% block title %}Acceso{% endblock %} · Grupo Vision 12</title>
+<link rel="icon" type="image/png" href="/assets/img/LOGO.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="auth-body">
+<main class="auth-wrap">
+  <a href="/" class="auth-logo"><img src="/assets/img/LOGO.png" alt="Grupo Vision 12"></a>
+  <section class="card-navy auth-card">
+    {% block content %}{% endblock %}
+  </section>
+  <a class="auth-back" href="/">&larr; Volver al sitio</a>
+</main>
+</body>
+</html>
