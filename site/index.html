@@ -93,7 +93,7 @@
                         </p>
                         <div class="hero-buttons d-flex justify-content-center gap-3 flex-wrap" data-aos="fade-up" data-aos-delay="400">
                             <a href="#publicar-propiedad" class="btn-brochure-hero">
-                                <i class="fas fa-building me-2"></i>PUBLICAR PROPIEDAD
+                                <i class="fas fa-building me-2"></i>EMPRENDIMIENTOS
                             </a>
                             <a href="https://wa.me/51950527402?text=%C2%A1Hola%21%20Vengo%20de%20su%20sitio%20web%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" class="btn-contact-hero">
                                 <i class="fas fa-phone-alt me-2"></i>CONTÁCTANOS
@@ -315,11 +315,23 @@
     </section>
 
     <!-- EMPRENDIMIENTOS / PROPIEDADES EN VENTA -->
-    <section id="publicar-propiedad" class="projects-section">
-        <div class="section-header text-center" data-aos="fade-up">
-            <span class="section-subtitle">NUESTROS EMPRENDIMIENTOS</span>
-            <h2 class="section-title" style="color: #000000;">Propiedades <span class="text-gold">en Venta</span></h2>
-        </div>
+    <section id="publicar-propiedad" class="projects-section pt-4">
+        <div class="container">
+            <div class="section-header text-center mb-4" data-aos="fade-up">
+                <span class="section-subtitle">NUESTROS EMPRENDIMIENTOS</span>
+                <h2 class="section-title" style="color: #000000;">Propiedades <span class="text-gold">en Venta</span></h2>
+            </div>
+
+            <!-- CONTENEDOR DINÁMICO DE PROPIEDADES (vacío hasta que el admin agregue) -->
+            <div class="row g-4 justify-content-center mb-5" id="propiedadesGrid" data-aos="fade-up">
+                <div class="col-12" id="propiedadesVacio">
+                    <div class="text-center p-5 bg-white rounded-4 border" style="border-style: dashed !important; border-color: #d6c5a3 !important;">
+                        <i class="fas fa-building fa-2x text-gold mb-3"></i>
+                        <h5 class="mb-1" style="font-family: var(--font-heading);">Próximamente nuevas propiedades</h5>
+                        <p class="text-muted mb-0">Nuestro equipo está preparando nuestra cartera exclusiva de propiedades en venta.</p>
+                    </div>
+                </div>
+            </div>
 
             <!-- CTA: VENDE TU PROPIEDAD -->
             <div class="sell-cta mt-0" data-aos="fade-up" data-aos-delay="100">
@@ -330,6 +342,43 @@
             </div>
         </div>
     </section>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const grid = document.getElementById("propiedadesGrid");
+        if (!grid) return;
+
+        function esc(str) {
+            const d = document.createElement("div");
+            d.textContent = str || "";
+            return d.innerHTML;
+        }
+
+        fetch("/api/propiedades")
+            .then(r => r.ok ? r.json() : null)
+            .then(data => {
+                if (!data || !data.propiedades || data.propiedades.length === 0) return;
+                grid.innerHTML = data.propiedades.map(p => `
+                    <div class="col-lg-4 col-md-6">
+                        <div class="project-card h-100">
+                            <div class="project-image position-relative">
+                                <span style="position:absolute;top:14px;left:14px;background:#c5a059;color:#fff;font-size:.75rem;font-weight:700;padding:5px 12px;border-radius:6px;letter-spacing:.5px;text-transform:uppercase;z-index:2;">
+                                    ${esc(p.estado)}
+                                </span>
+                                <img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" onerror="this.src='https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80'">
+                            </div>
+                            <div class="project-content">
+                                <h3>${esc(p.nombre)}</h3>
+                                <div class="project-location"><i class="fas fa-map-marker-alt"></i> ${esc(p.ubicacion)}</div>
+                                <p>${esc(p.descripcion)}</p>
+                            </div>
+                        </div>
+                    </div>
+                `).join("");
+            })
+            .catch(() => {});
+    });
+    </script>
 
     <!-- SECCIÓN: EQUIPO UNIFICADO (9 PERSONAS) -->
     <section id="equipo" class="team-section py-5">
@@ -504,7 +553,6 @@
     </footer>
 
     <!-- MODALES DE SERVICIOS -->
-    <!-- Modal 1 -->
     <div class="modal fade" id="modalServicio1" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
@@ -519,7 +567,6 @@
             </div>
         </div>
     </div>
-    <!-- Modal 2 -->
     <div class="modal fade" id="modalServicio2" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
@@ -534,7 +581,6 @@
             </div>
         </div>
     </div>
-    <!-- Modal 3 -->
     <div class="modal fade" id="modalServicio3" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
@@ -549,7 +595,6 @@
             </div>
         </div>
     </div>
-    <!-- Modal 4 -->
     <div class="modal fade" id="modalServicio4" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
@@ -564,7 +609,6 @@
             </div>
         </div>
     </div>
-    <!-- Modal 5 -->
     <div class="modal fade" id="modalServicio5" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
@@ -579,7 +623,6 @@
             </div>
         </div>
     </div>
-    <!-- Modal 6 -->
     <div class="modal fade" id="modalServicio6" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
