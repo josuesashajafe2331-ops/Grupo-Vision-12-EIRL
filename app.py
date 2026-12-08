@@ -134,7 +134,11 @@ def init_db():
             cur.execute(s)
         conn.commit()
         # migración: columnas nuevas de "mensajes" para el chat con el staff
-        for col, ddl in (("token", "TEXT"), ("chat_nuevos", "INTEGER NOT NULL DEFAULT 0")):
+        for col, ddl in (
+            ("token", "TEXT"),
+            ("chat_nuevos", "INTEGER NOT NULL DEFAULT 0"),
+            ("finalizado", "INTEGER NOT NULL DEFAULT 0"),
+        ):
             if USE_PG:
                 cur.execute(f"ALTER TABLE mensajes ADD COLUMN IF NOT EXISTS {col} {ddl}")
             else:
@@ -323,8 +327,8 @@ def api_contacto():
         return jsonify(ok=False, error="Tu mensaje es muy largo (máximo 2000 caracteres)."), 400
     token = secrets.token_urlsafe(24)
     t = ahora()
-    q("INSERT INTO mensajes (nombre, email, telefono, mensaje, leido, creado, token, chat_nuevos) "
-      "VALUES (?, ?, ?, ?, 0, ?, ?, 0)",
+    q("INSERT INTO mensajes (nombre, email, telefono, mensaje, leido, creado, token, chat_nuevos, finalizado) "
+      "VALUES (?, ?, ?, ?, 0, ?, ?, 0, 0)",
       (nombre, email, telefono or None, mensaje, t, token), commit=True)
     mid = q("SELECT id FROM mensajes WHERE token = ?", (token,), one=True)["id"]
     primero = nombre.split()[0]
@@ -345,8 +349,8 @@ def _chat_row(r):
 def _conv(token):
     if not token or len(token) > 80:
         abort(404)
-    row = q("SELECT id, nombre FROM mensajes WHERE token = ?", (token,), one=True)
-    if not row:
+    row = q("SELECT id, nombre, finalizado FROM mensajes WHERE token = ?", (token,), one=True)
+    if not row or int(row.get("finalizado") or 0) == 1:
         abort(404)
     return row
 
@@ -379,6 +383,18 @@ def api_chat_enviar(token):
       (conv["id"], texto, ahora()), commit=True)
     q("UPDATE mensajes SET chat_nuevos = chat_nuevos + 1, leido = 0 WHERE id = ?", (conv["id"],), commit=True)
     registrar("chat", token)
+    return jsonify(ok=True)
+
+
+@app.post("/api/chat/<token>/finalizar")
+def api_chat_finalizar(token):
+    """Marca el chat como finalizado para que deje de aparecer en la administración."""
+    if not token or len(token) > 80:
+        return jsonify(ok=True)
+    row = q("SELECT id FROM mensajes WHERE token = ?", (token,), one=True)
+    if row:
+        q("UPDATE mensajes SET finalizado = 1, chat_nuevos = 0, leido = 1 WHERE id = ?",
+          (row["id"],), commit=True)
     return jsonify(ok=True)
 
 
@@ -486,10 +502,14 @@ def admin_home():
 
 def _datos_mensajes():
     f = _filtro()
-    where = {"todos": "", "nuevos": "WHERE leido = 0", "leidos": "WHERE leido = 1"}[f]
+    where = {
+        "todos": "WHERE COALESCE(finalizado, 0) = 0",
+        "nuevos": "WHERE COALESCE(finalizado, 0) = 0 AND leido = 0",
+        "leidos": "WHERE COALESCE(finalizado, 0) = 0 AND leido = 1",
+    }[f]
     rows = q(f"SELECT * FROM mensajes {where} ORDER BY id DESC LIMIT 200")
     st = q("SELECT COUNT(*) AS total, COALESCE(SUM(CASE WHEN leido = 0 THEN 1 ELSE 0 END), 0) AS nuevos "
-           "FROM mensajes", one=True)
+           "FROM mensajes WHERE COALESCE(finalizado, 0) = 0", one=True)
     return dict(mensajes=rows, f=f, total=int(st["total"]), nuevos=int(st["nuevos"]))
 
 
@@ -509,7 +529,7 @@ def mensajes_lista():
 
 
 def _conv_admin(mid):
-    m = q("SELECT * FROM mensajes WHERE id = ?", (mid,), one=True)
+    m = q("SELECT * FROM mensajes WHERE id = ? AND COALESCE(finalizado, 0) = 0", (mid,), one=True)
     if not m:
         abort(404)
     return m
@@ -568,48 +588,6 @@ def mensaje_eliminar(mid):
     q("DELETE FROM mensajes WHERE id = ?", (mid,), commit=True)
     flash("Mensaje eliminado.", "ok")
     return redirect(url_for("mensajes", f=_filtro()))
-
-
-
-# ---- usuarios (solo administrador): ver, cerrar sesión y eliminar cuentas
-@app.get("/admin/usuarios")
-@login_required(admin=True)
-def usuarios():
-    rows = q("SELECT id, nombre, email, rol, creado FROM usuarios ORDER BY id DESC")
-    return render_template("admin_usuarios.html", usuarios=rows, active="usuarios")
-
-
-def _usuario_objetivo(uid):
-    u = q("SELECT id, nombre, email, rol FROM usuarios WHERE id = ?", (uid,), one=True)
-    if not u:
-        abort(404)
-    return u
-
-
-@app.post("/admin/usuarios/<int:uid>/cerrar-sesion")
-@login_required(admin=True)
-def usuario_cerrar_sesion(uid):
-    u = _usuario_objetivo(uid)
-    q("UPDATE usuarios SET sesion_v = sesion_v + 1 WHERE id = ?", (uid,), commit=True)
-    if uid == current_user()["id"]:
-        session.clear()
-        return redirect(url_for("login"))
-    flash(f"Se cerró la sesión de {u['email']} en todos sus dispositivos.", "ok")
-    return redirect(url_for("usuarios"))
-
-
-@app.post("/admin/usuarios/<int:uid>/eliminar")
-@login_required(admin=True)
-def usuario_eliminar(uid):
-    u = _usuario_objetivo(uid)
-    if uid == current_user()["id"]:
-        flash("No puedes eliminar tu propia cuenta.", "error")
-    elif u["rol"] == "admin":
-        flash("Las cuentas de administrador no se eliminan desde aquí.", "error")
-    else:
-        q("DELETE FROM usuarios WHERE id = ?", (uid,), commit=True)
-        flash(f"Cuenta {u['email']} eliminada.", "ok")
-    return redirect(url_for("usuarios"))
 
 
 init_db()
