@@ -33,12 +33,12 @@
 /* ============ 2. RESET Y BASE ============ */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html {
-    font-size: 150%;               /* celular: +50 % */
+    font-size: 150%;               /* celular */
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
 }
 @media (min-width: 768px)  { html { font-size: 165%; } }   /* tablet */
-@media (min-width: 1200px) { html { font-size: 180%; } }   /* escritorio: +50 % sobre el 120 % anterior */
+@media (min-width: 1200px) { html { font-size: 180%; } }   /* escritorio */
 body {
     font-family: var(--font-body);
     color: var(--color-text);
