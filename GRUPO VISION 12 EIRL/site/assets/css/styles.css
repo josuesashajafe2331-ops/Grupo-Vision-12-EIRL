@@ -37,8 +37,8 @@ html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
 }
-@media (min-width: 768px)  { html { font-size: 165%; } }   /* tablet */
-@media (min-width: 1200px) { html { font-size: 180%; } }   /* escritorio: +50 % sobre el 120 % anterior */
+@media (min-width: 768px)  { html { font-size: 150%; } }   /* tablet */
+@media (min-width: 1200px) { html { font-size: 150%; } }   /* escritorio: +50 % sobre el 120 % anterior */
 body {
     font-family: var(--font-body);
     color: var(--color-text);
