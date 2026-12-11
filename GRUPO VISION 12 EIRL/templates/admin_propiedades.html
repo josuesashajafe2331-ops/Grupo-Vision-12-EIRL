@@ -1,0 +1,241 @@
+{% extends "admin_base.html" %}
+{% block title %}Propiedades en Venta{% endblock %}
+{% block content %}
+<h1>Propiedades en Venta</h1>
+<p class="muted prop-intro">Solo los administradores pueden añadir o eliminar propiedades en la página principal.</p>
+
+<section class="card-navy prop-form-card">
+  <h2>Nueva propiedad</h2>
+  <form method="post" action="/admin/propiedades/crear" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="prop-field">
+      <label for="referencia">Nombre de la propiedad de referencia:</label>
+      <input id="referencia" name="referencia" type="text" maxlength="120" placeholder="Ej. Condominio Costa Morena" required>
+    </div>
+
+    <div class="prop-field">
+      <label for="ubicacion">Ubicación:</label>
+      <input id="ubicacion" name="ubicacion" type="text" maxlength="120" placeholder="Ej. San Antonio, Lima" required>
+    </div>
+
+    <div class="prop-field">
+      <label for="tipo">Tipo de propiedad:</label>
+      <select id="tipo" name="tipo" required>
+        {% for t in tipos %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+      </select>
+    </div>
+
+    <div class="prop-field">
+      <label for="distancia">Distancia (medida):</label>
+      <input id="distancia" name="distancia" type="text" maxlength="40" placeholder="Ej. Desde 100 m²">
+    </div>
+
+    <div class="prop-field">
+      <label for="telefono">Teléfono:</label>
+      <input id="telefono" name="telefono" type="tel" inputmode="numeric" pattern="[0-9]{6,15}" minlength="6" maxlength="15" placeholder="Ej. 950527402" required>
+    </div>
+
+    <div class="prop-field">
+      <label for="estado">Estado:</label>
+      <select id="estado" name="estado">
+        {% for e in estados %}<option value="{{ e }}">{{ e }}</option>{% endfor %}
+      </select>
+    </div>
+
+    <div class="prop-field">
+      <label for="descripcion">Descripción:</label>
+      <textarea id="descripcion" name="descripcion" maxlength="500" placeholder="Ej. Espacios modernos con alto flujo peatonal para tu negocio." required></textarea>
+    </div>
+
+    <div class="prop-field">
+      <label for="imagen">Imagen:</label>
+      <input id="imagen" name="imagen" type="file" accept=".jpg,.jpeg,.png,.webp,.avif" required>
+
+      <div class="prop-live-preview-box">
+        <p class="prop-live-preview-title">Vista previa de cómo quedará:</p>
+        <div class="prop-cards-grid prop-cards-single">
+          <article class="prop-preview-card">
+            <div class="prop-preview-img-wrap">
+              <span class="prop-preview-badge" id="prevEstado">DISPONIBLE</span>
+              <span class="prop-preview-icon" id="prevIcono"><i class="fas fa-seedling"></i></span>
+              <img id="prevImg" src="" alt="Vista previa de la propiedad">
+              <div id="prevPlaceholder" class="prop-live-placeholder">
+                Selecciona una imagen arriba para ver cómo quedará aquí.
+              </div>
+            </div>
+            <div class="prop-preview-body">
+              <h3 class="prop-preview-title" id="prevNombre">Nombre de la propiedad</h3>
+              <div class="prop-preview-loc">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+                </svg>
+                <span id="prevUbicacion">Ubicación</span>
+              </div>
+              <div class="prop-preview-chips" id="prevChips"><span>Campo</span></div>
+              <div class="prop-preview-tel">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+                <span id="prevTelefono">Teléfono</span>
+              </div>
+              <p class="prop-preview-desc" id="prevDescripcion">Descripción de la propiedad.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-submit-wrap">
+      <button class="btn-gold" type="submit">Publicar propiedad</button>
+    </div>
+  </form>
+</section>
+
+<script>
+(function () {
+  const inputImg = document.getElementById("imagen");
+  const prevImg = document.getElementById("prevImg");
+  const prevPlaceholder = document.getElementById("prevPlaceholder");
+
+  const inputNombre = document.getElementById("referencia");
+  const inputUbicacion = document.getElementById("ubicacion");
+  const inputTelefono = document.getElementById("telefono");
+  const inputEstado = document.getElementById("estado");
+  const inputDescripcion = document.getElementById("descripcion");
+
+  const prevNombre = document.getElementById("prevNombre");
+  const prevUbicacion = document.getElementById("prevUbicacion");
+  const prevTelefono = document.getElementById("prevTelefono");
+  const prevEstado = document.getElementById("prevEstado");
+  const prevDescripcion = document.getElementById("prevDescripcion");
+
+  const inputTipo = document.getElementById("tipo");
+  const inputDistancia = document.getElementById("distancia");
+  const prevIcono = document.getElementById("prevIcono");
+  const prevChips = document.getElementById("prevChips");
+  const ICONOS = {"Campo":"fa-seedling","Playa":"fa-umbrella-beach","Ciudad":"fa-city","Casa":"fa-house","Departamento":"fa-building","Terreno":"fa-vector-square","Local comercial":"fa-store"};
+  function pintarTipo() {
+    const tipo = inputTipo.value, dist = inputDistancia.value.trim();
+    prevIcono.innerHTML = '<i class="fas ' + (ICONOS[tipo] || "fa-building") + '"></i>';
+    prevChips.innerHTML = "";
+    [tipo, dist].filter(Boolean).forEach(function (t) {
+      const s = document.createElement("span"); s.textContent = t; prevChips.appendChild(s);
+    });
+  }
+  if (inputTipo && inputDistancia) {
+    inputTipo.addEventListener("change", pintarTipo);
+    inputDistancia.addEventListener("input", pintarTipo);
+  }
+
+  const CLASES = {"DISPONIBLE":"st-disponible","EN CONSTRUCCIÓN":"st-construccion","PROPIEDAD DIRECTO":"st-directo","VENDIDO":"st-vendido","EN VENTA":"st-venta","RESERVADO":"st-reservado"};
+  function aplicarColor() {
+    const c = CLASES[inputEstado.value] || "st-disponible";
+    [prevEstado, prevIcono].forEach(function (el) {
+      Object.keys(CLASES).forEach(function (k) { el.classList.remove(CLASES[k]); });
+      el.classList.add(c);
+    });
+  }
+  if (inputEstado) aplicarColor();
+
+  let objectUrlActual = null;
+
+  if (inputImg && prevImg && prevPlaceholder) {
+    inputImg.addEventListener("change", function () {
+      const file = this.files && this.files[0];
+      if (objectUrlActual) {
+        URL.revokeObjectURL(objectUrlActual);
+        objectUrlActual = null;
+      }
+      if (!file) {
+        prevImg.removeAttribute("src");
+        prevImg.style.display = "none";
+        prevPlaceholder.style.display = "flex";
+        return;
+      }
+      objectUrlActual = URL.createObjectURL(file);
+      prevImg.src = objectUrlActual;
+      prevImg.style.display = "block";
+      prevPlaceholder.style.display = "none";
+    });
+  }
+
+  if (inputNombre && prevNombre) {
+    inputNombre.addEventListener("input", function () {
+      prevNombre.textContent = this.value.trim() || "Nombre de la propiedad";
+    });
+  }
+
+  if (inputUbicacion && prevUbicacion) {
+    inputUbicacion.addEventListener("input", function () {
+      prevUbicacion.textContent = this.value.trim() || "Ubicación";
+    });
+  }
+
+  if (inputTelefono && prevTelefono) {
+    inputTelefono.addEventListener("keydown", function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key.length === 1 && !/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+      }
+    });
+    inputTelefono.addEventListener("input", function () {
+      const limpio = this.value.replace(/\D+/g, "");
+      if (this.value !== limpio) this.value = limpio;
+      prevTelefono.textContent = limpio || "Teléfono";
+    });
+  }
+
+  if (inputEstado && prevEstado) {
+    inputEstado.addEventListener("change", function () {
+      prevEstado.textContent = this.value || "DISPONIBLE";
+      aplicarColor();
+    });
+  }
+
+  if (inputDescripcion && prevDescripcion) {
+    inputDescripcion.addEventListener("input", function () {
+      prevDescripcion.textContent = this.value.trim() || "Descripción de la propiedad.";
+    });
+  }
+})();
+</script>
+
+<div class="prop-cards-grid">
+{% for p in propiedades %}
+  <article class="prop-preview-card">
+    <div class="prop-preview-img-wrap">
+      <span class="prop-preview-badge {{ {'DISPONIBLE':'st-disponible','EN CONSTRUCCIÓN':'st-construccion','PROPIEDAD DIRECTO':'st-directo','VENDIDO':'st-vendido','EN VENTA':'st-venta','RESERVADO':'st-reservado'}.get(p.estado, '') }}">{{ p.estado }}</span>
+      <img src="/{{ p.imagen }}" alt="{{ p.nombre }}" loading="lazy">
+    </div>
+    <div class="prop-preview-body">
+      <h3 class="prop-preview-title">{{ p.nombre }}</h3>
+      <div class="prop-preview-loc">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+        </svg>
+        <span>{{ p.ubicacion }}</span>
+      </div>
+      {% if p.tipo or p.distancia %}<div class="prop-preview-chips">{% if p.tipo %}<span>{{ p.tipo }}</span>{% endif %}{% if p.distancia %}<span>{{ p.distancia }}</span>{% endif %}</div>{% endif %}
+      {% if p.telefono %}
+      <div class="prop-preview-tel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+        <span>{{ p.telefono }}</span>
+      </div>
+      {% endif %}
+      <p class="prop-preview-desc">{{ p.descripcion }}</p>
+      <div class="prop-preview-footer">
+        <form method="post" action="/admin/propiedades/{{ p.id }}/eliminar" onsubmit="return confirm('¿Eliminar {{ p.nombre }}?')">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn-danger" type="submit">Eliminar</button>
+        </form>
+      </div>
+    </div>
+  </article>
+{% else %}
+  <div class="empty empty-lg">Aún no hay propiedades publicadas.</div>
+{% endfor %}
+</div>
+{% endblock %}
