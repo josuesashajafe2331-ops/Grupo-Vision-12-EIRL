@@ -132,3 +132,24 @@ button,.btn-outline-navy{font:inherit;cursor:pointer}
   .cm{max-width:92%}
   .prop-preview-body{padding:18px}
 }
+/* ===== Login / Registro: tarjeta más ancha y contenido más pequeño ===== */
+.auth-wrap { max-width: 640px; }
+.auth-wrap .auth-card { max-width: 600px; padding: 26px 34px; }
+
+.auth-wrap .auth-logo { margin-bottom: 14px; padding: 4px 18px; }
+.auth-wrap .auth-logo img { max-width: 110px; max-height: 50px; }
+
+.auth-card h1 { font-size: 1.45rem; margin-bottom: 4px; }
+.auth-card .sub { font-size: .78rem; margin-bottom: 14px; }
+.auth-card label { font-size: .72rem; margin: 10px 0 4px; }
+.auth-card input { padding: 9px 12px; font-size: .8rem; border-radius: 8px; }
+.auth-card .pw input { padding-right: 42px; }
+.pw-toggle { width: 34px; height: 34px; }
+.pw-toggle svg { width: 17px; height: 17px; }
+.auth-card .btn-gold { margin-top: 16px; padding: 10px; font-size: .8rem; }
+.auth-card .switch { font-size: .75rem; }
+.auth-wrap .auth-back { font-size: .75rem; margin-top: 10px; }
+
+@media (orientation: portrait) and (max-width: 640px) {
+  .auth-wrap .auth-card { padding: 22px 18px; }
+}
