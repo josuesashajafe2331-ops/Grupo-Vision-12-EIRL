@@ -1173,19 +1173,21 @@ footer {
 .contact-page-section > .container,
 .guide-section > .container { max-width: min(1800px, 96vw); }
 
-/* Contacto */
-.contact-info { padding: clamp(1.75rem, 4vw, 3rem); }
-.contact-info-item { gap: 1.25rem; margin-bottom: 2rem; }
-.contact-icon { width: 3.4rem; height: 3.4rem; font-size: 1.3rem; }
+/* Contacto*/
+.contact-info { padding: clamp(1rem, 3vw, 1.6rem); }
+.contact-info-item { gap: .75rem; margin-bottom: 1.1rem; }
+.contact-icon { width: 2.2rem; height: 2.2rem; font-size: .85rem; border-radius: 10px; }
 .contact-info h5,
-.social-contact h5 { font-size: 1.2rem; }
-.contact-info-item p { font-size: 1.1rem; }
-.social-icons a { width: 3.1rem; height: 3.1rem; font-size: 1.1rem; }
-.contact-form-wrapper { padding: clamp(1.75rem, 4vw, 3rem); }
-.contact-form-wrapper .form-control { font-size: 1.1rem; }
-.contact-form-wrapper .form-floating > label { font-size: 1.05rem; }
-.contact-textarea { height: 11rem; }
-.contact-form-wrapper .btn-gold { padding-top: 1rem; padding-bottom: 1rem; font-size: 1.15rem; }
+.social-contact h5 { font-size: .85rem; }
+.contact-info-item p { font-size: .8rem; }
+.social-icons { gap: .5rem; }
+.social-icons a { width: 2.1rem; height: 2.1rem; font-size: .8rem; }
+
+.contact-form-wrapper { padding: clamp(1rem, 3vw, 1.6rem); }
+.contact-form-wrapper .form-control { font-size: .85rem; }
+.contact-form-wrapper .form-floating > label { font-size: .8rem; }
+.contact-textarea { height: 6.5rem; }
+.contact-form-wrapper .btn-gold { padding-top: .6rem; padding-bottom: .6rem; font-size: .85rem; }
 
 /* Blog / guía */
 .guide-card { padding: clamp(1.75rem, 3.5vw, 2.5rem); }
