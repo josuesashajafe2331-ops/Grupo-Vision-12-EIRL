@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{% block title %}Administración{% endblock %} · Grupo Vision 12</title>
+<link rel="icon" type="image/png" href="/assets/img/LOGO.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body">
+<header class="admin-top">
+  <div class="admin-top-in">
+    <a href="/admin" class="admin-brand"><img src="/assets/img/LOGO.png" alt="GV12"><span>Panel de administración</span></a>
+    <div class="admin-user">
+      <span>{{ user.nombre }} <em>{{ 'Administrador' if user.rol == 'admin' else 'Staff' }}</em></span>
+      <a class="btn-outline-navy" href="/">Ver sitio</a>
+      <form method="post" action="/logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn-outline-navy" type="submit">Cerrar sesión</button>
+      </form>
+    </div>
+  </div>
+  <nav class="admin-tabs">
+    <a class="{{ 'on' if active == 'mensajes' }}" href="/admin/mensajes">Mensajes</a>
+    {% if user.rol == 'admin' %}
+    <a class="{{ 'on' if active == 'propiedades' }}" href="/admin/propiedades">Propiedades</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="admin-main">
+  {% include "_flash.html" %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{% extends "auth_base.html" %}
+{% block title %}Mis datos{% endblock %}
+{% block content %}
+<h1>Mis datos</h1>
+{% include "_flash.html" %}
+<p>Nombre: {{ user.nombre }}<br>Correo: {{ user.email }}</p>
+<p>Para corregirlos o borrar tus consultas, revisa cómo ejercer tus derechos en la <a href="/privacidad">Política de Privacidad</a>.</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="password">Contraseña, para eliminar tu cuenta (no se puede deshacer)</label>
+  <input id="password" name="password" type="password" required>
+  <button class="btn-gold" type="submit">Eliminar mi cuenta</button>
+</form>
+{% endblock %}
